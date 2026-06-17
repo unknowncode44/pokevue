@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guía de instalación y uso de Pinia</title>
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 20mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
+    color: #3c4043;
+    font-size: 11pt;
+    line-height: 1.55;
+    margin: 0;
+    max-width: 175mm;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10mm;
+  }
+  @media print {
+    body { padding: 0; max-width: none; }
+  }
+  h1, h2, h3 { color: #202124; }
+  h2 {
+    font-size: 14pt;
+    margin-top: 26px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    margin-top: 20px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  strong { color: #202124; }
+  .cover {
+    page-break-after: always;
+    text-align: right;
+  }
+  .logo-text {
+    display: inline-block;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .logo-text .its { font-size: 26pt; font-weight: 800; color: #8dc63f; letter-spacing: 1px; }
+  .logo-text .city { font-size: 26pt; font-weight: 300; color: #9aa0a6; }
+  .logo-text .sub { font-size: 8.5pt; font-weight: bold; color: #2e6da4; letter-spacing: 2px; }
+  .cover .header-lines { font-weight: bold; font-size: 13pt; line-height: 1.5; }
+  .cover .header-lines .normal { font-weight: normal; }
+  .hero {
+    margin: 80px auto 30px auto;
+    background: #1a2634;
+    border-radius: 6px;
+    width: 100%;
+    padding: 65px 0;
+    text-align: center;
+  }
+  .hero .pineapple { font-size: 64pt; line-height: 1; }
+  .hero .brand {
+    font-size: 34pt;
+    color: #fdd35c;
+    font-weight: bold;
+    margin-top: 18px;
+    letter-spacing: 1px;
+  }
+  .hero .tagline { color: #42b883; font-size: 13pt; margin-top: 8px; }
+  .cover .subtitle {
+    text-align: center;
+    font-size: 13pt;
+    color: #3c4043;
+    margin-top: 26px;
+  }
+  .code {
+    background: #1f2335;
+    color: #c8d3f5;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: 'Consolas', 'Liberation Mono', monospace;
+    font-size: 9pt;
+    line-height: 1.5;
+    margin: 12px 0;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+  .code.allow-break { page-break-inside: auto; }
+  .dots { margin-bottom: 8px; font-size: 10pt; letter-spacing: 2px; }
+  .dots span.r { color: #ff5f56; }
+  .dots span.y { color: #ffbd2e; }
+  .dots span.g { color: #27c93f; }
+  .code .cm { color: #7dcf85; font-style: italic; }
+  .code .str { color: #f0a36e; }
+  .code .kw { color: #82aaff; }
+  .code .fname { color: #89ddff; }
+  .filename {
+    font-family: 'Consolas', 'Liberation Mono', monospace;
+    font-size: 9.5pt;
+    background: #eef1f5;
+    border-radius: 4px;
+    padding: 2px 8px;
+    display: inline-block;
+    margin-top: 14px;
+    color: #1a2634;
+    font-weight: bold;
+  }
+  table.cmp {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid #d5dae2;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.cmp th { background: #1a2634; color: #fff; }
+  table.cmp tr:nth-child(even) td { background: #f4f6f9; }
+  .box {
+    border-left: 4px solid #42b883;
+    background: #f0faf5;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  .box.warn { border-left-color: #f0a36e; background: #fdf6ef; }
+  .box.tip { border-left-color: #82aaff; background: #f0f4fd; }
+  .step-title {
+    background: #1a2634;
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 12.5pt;
+    font-weight: bold;
+    margin-top: 28px;
+    page-break-after: avoid;
+  }
+  .step-title .num { color: #fdd35c; }
+  .part-divider {
+    page-break-before: always;
+    background: #42b883;
+    color: #fff;
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: 16pt;
+    font-weight: bold;
+    margin-bottom: 18px;
+  }
+  .small { font-size: 9pt; color: #70757a; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PORTADA ==================== -->
+<div class="cover">
+  <div class="logo-text">
+    <span class="its">ITS</span> <span class="city">CIPOLLETTI</span><br>
+    <span class="sub">INSTITUTO TÉCNICO SUPERIOR</span>
+  </div>
+  <div class="header-lines">
+    Tecnicatura Superior en Desarrollo de Software Full Stack<br>
+    Segundo Año<br>
+    <span class="normal"><strong>Materia:</strong> Programación Front-End</span><br>
+    <span class="normal"><strong>Profesor:</strong> Matías Orellana</span>
+  </div>
+
+  <div class="hero">
+    <div class="pineapple">🍍</div>
+    <div class="brand">Pinia</div>
+    <div class="tagline">The intuitive store for Vue.js</div>
+  </div>
+
+  <div class="subtitle">Guía de instalación y uso de Pinia<br>
+  <span class="small">Estado global con Vue 3 + Composition API + TypeScript</span></div>
+</div>
+
+<!-- ==================== INTRO ==================== -->
+<p>Hasta ahora, cada componente de nuestras aplicaciones guardaba su propio
+estado con <strong>ref()</strong> y <strong>reactive()</strong>, y cuando dos componentes necesitaban
+compartir información usábamos <strong>props</strong> (para bajar datos) y <strong>emits</strong> (para
+subir eventos). Eso funciona muy bien... hasta que la aplicación crece. En esta
+guía vamos a conocer <strong>Pinia</strong>, la herramienta oficial de Vue para manejar
+<strong>estado global</strong>, y la vamos a poner a prueba construyendo una
+<strong>Pokédex</strong> completa, paso a paso.</p>
+
+<h2>Abordaremos los siguientes temas:</h2>
+<ul>
+  <li>¿Qué es Pinia y para qué se usa?</li>
+  <li>Pinia vs. Props y Emits: ¿cuándo conviene cada uno?</li>
+  <li>Tres beneficios de usar Pinia en una aplicación escalable.</li>
+  <li>El Store: definición, sintaxis y analogías prácticas.</li>
+  <li>Actions: la puerta de entrada para modificar el estado.</li>
+  <li>Getters: los "computed" de nuestro store.</li>
+  <li>Cómo usar el store dentro de nuestros componentes.</li>
+  <li>Por qué conviene quitarle responsabilidad a los componentes.</li>
+  <li><strong>Práctica:</strong> instalación de Pinia y construcción de una Pokédex.</li>
+</ul>
+
+<!-- ==================== TEORIA ==================== -->
+
+<h2>¿Qué es Pinia y para qué se usa?</h2>
+
+<p><strong>Pinia</strong> es la librería oficial de <strong>manejo de estado global</strong> para Vue
+(la sucesora de Vuex). Su nombre viene de <em>piña</em> en español, por eso su logo
+es un ananá 🍍.</p>
+
+<p>Primero repasemos: ¿qué es el <strong>estado</strong>? Son los <strong>datos que cambian con
+el tiempo</strong> mientras el usuario interactúa con la aplicación: el usuario logueado,
+los productos del carrito, los pokémons que ya vimos. Hasta ahora ese estado era
+<strong>local</strong>: vivía adentro de un componente y moría con él.</p>
+
+<p>Pinia nos permite crear <strong>stores</strong>: cajas de estado que viven <strong>afuera</strong> de
+los componentes. Cualquier componente, esté donde esté en el árbol, puede abrir esa
+caja para <strong>leer</strong> datos o <strong>pedir que se modifiquen</strong>. Y como Pinia
+está construida sobre la reactividad de Vue, cuando el dato cambia,
+<strong>todos los componentes que lo usan se actualizan solos</strong>.</p>
+
+<div class="box">
+<strong>En una frase:</strong> Pinia es un lugar central, reactivo y ordenado donde guardamos
+los datos que más de un componente necesita conocer.
+</div>
+
+<h2>Pinia vs. Props y Emits</h2>
+
+<p>Atención: Pinia <strong>no viene a matar</strong> a las props ni a los emits. Viene a
+rescatarnos en los escenarios donde ellos sufren.</p>
+
+<p>Recordemos la regla de oro de la comunicación entre componentes:
+<strong>las props bajan, los emits suben</strong>. Entre un padre y su hijo directo esto es
+perfecto. El problema aparece en escenarios reales como estos:</p>
+
+<ul>
+  <li><strong>Componentes "primos":</strong> un <em>NavBar</em> y una vista <em>Carrito</em> necesitan
+  el mismo número de productos. No son padre e hijo: para comunicarlos hay que subir el dato
+  con emits hasta un ancestro común (¡App.vue!) y volver a bajarlo con props.</li>
+  <li><strong>Prop drilling (taladrado de props):</strong> el dato tiene que atravesar 4 niveles de
+  componentes que <strong>no lo usan</strong>, solo lo pasan. Si cambia el nombre de la prop,
+  hay que tocar los 4 archivos. 😩</li>
+  <li><strong>Cadenas de emits:</strong> el nieto emite, el hijo re-emite, el padre escucha...
+  un teléfono descompuesto donde cada eslabón puede fallar.</li>
+</ul>
+
+<table class="cmp">
+  <tr><th></th><th>Props / Emits</th><th>Pinia</th></tr>
+  <tr>
+    <td><strong>Ideal para</strong></td>
+    <td>Comunicación directa padre ↔ hijo. Componentes de presentación reutilizables (una Card, un Botón).</td>
+    <td>Datos que necesitan <strong>muchos componentes lejanos</strong>: sesión, carrito, configuración, nuestra Pokédex.</td>
+  </tr>
+  <tr>
+    <td><strong>Alcance</strong></td>
+    <td>Local, sigue la jerarquía del árbol de componentes.</td>
+    <td>Global, accesible desde cualquier componente.</td>
+  </tr>
+  <tr>
+    <td><strong>Cuando la app crece</strong></td>
+    <td>Aparecen prop drilling y cadenas de emits.</td>
+    <td>El estado sigue en un solo lugar, ordenado por dominio.</td>
+  </tr>
+</table>
+
+<div class="box tip">
+<strong>Regla práctica de la cátedra:</strong> si el dato lo usan un padre y su hijo directo →
+props/emits. Si el dato lo necesitan componentes que ni se conocen entre sí → store de Pinia.
+</div>
+
+<h2>Tres beneficios de Pinia en una aplicación escalable</h2>
+
+<p><strong>1. Única fuente de verdad (single source of truth).</strong> El dato vive en un solo
+lugar. Se acabaron las "versiones desincronizadas" donde el NavBar dice que hay 3 productos
+y el carrito dice que hay 5. Todos leen de la misma caja, todos ven lo mismo, siempre.</p>
+
+<p><strong>2. Componentes desacoplados.</strong> El NavBar no necesita saber que existe
+PokemonView, y viceversa: ambos hablan con el store, no entre ellos. Esto significa que
+podemos mover, renombrar o eliminar componentes <strong>sin romper cadenas de props y
+emits</strong>. Refactorizar deja de dar miedo.</p>
+
+<p><strong>3. Organización, TypeScript y DevTools.</strong> Pinia nos invita a crear un store
+por dominio (<em>useAuthStore</em>, <em>useCartStore</em>, <em>usePokedexStore</em>...), tiene
+soporte de TypeScript de primera clase (autocompletado en todo el equipo 😍) y se integra con
+las <strong>Vue DevTools</strong>: podemos inspeccionar el estado en vivo y ver cada action
+que se ejecutó. Cuando el proyecto tiene 50 componentes y 4 programadores, esto vale oro.</p>
+<h2>El Store: definición y sintaxis</h2>
+
+<p>Un <strong>store</strong> es una unidad de estado global: un archivo que define
+<strong>qué datos guardamos</strong> y <strong>qué se puede hacer con ellos</strong>.
+Se crea con la función <strong>defineStore()</strong>, que recibe dos argumentos:
+un <strong>id único</strong> (un string que identifica al store en las DevTools) y un
+objeto con tres secciones que ya nos van a sonar familiares:</p>
+
+<ul>
+  <li><strong>state</strong> → los datos (el equivalente a nuestros <em>ref()</em>).</li>
+  <li><strong>getters</strong> → datos derivados (el equivalente a nuestros <em>computed()</em>).</li>
+  <li><strong>actions</strong> → métodos que modifican el estado (el equivalente a nuestras <em>functions</em>).</li>
+</ul>
+
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div><span class="kw">import</span> { defineStore } <span class="kw">from</span> <span class="str">'pinia'</span>;
+
+<span class="kw">export const</span> <span class="fname">useContadorStore</span> = defineStore(<span class="str">'contador'</span>, {
+
+  <span class="cm">// STATE: una función que devuelve el estado inicial</span>
+  state: () =&gt; ({
+    count: 0,
+    nombre: <span class="str">'Mi contador'</span>,
+  }),
+
+  <span class="cm">// GETTERS: datos calculados a partir del state</span>
+  getters: {
+    doble: (state) =&gt; state.count * 2,
+  },
+
+  <span class="cm">// ACTIONS: métodos que modifican el state (usan "this")</span>
+  actions: {
+    increment() {
+      <span class="kw">this</span>.count++;
+    },
+  },
+});</div>
+
+<p>Tres detalles importantes de la sintaxis:</p>
+<ul>
+  <li>El <strong>state es una función</strong> que devuelve un objeto (<em>state: () =&gt; ({...})</em>).
+  ¿Por qué? Para que Vue pueda crear un estado nuevo y limpio cuando haga falta, igual que pasaba
+  con <em>data()</em> en la Options API de los componentes.</li>
+  <li>Por convención, el store se exporta como <strong>use</strong> + Nombre + <strong>Store</strong>:
+  <em>useContadorStore</em>, <em>useAuthStore</em>, <em>usePokedexStore</em>. Ese "use" nos avisa
+  que es un <em>composable</em>: se llama adentro de un componente para obtener el store.</li>
+  <li>Dentro de <strong>actions</strong> y de los getters escritos como métodos, <strong>this</strong>
+  es el store completo: nos da acceso al state y a los demás getters/actions.</li>
+</ul>
+
+<div class="box tip">
+<strong>Nota:</strong> Pinia también permite escribir stores con sintaxis de función
+(los "setup stores", usando ref y computed). En la cátedra vamos a usar la sintaxis de objeto
+(Options) porque separa de forma muy clara los tres conceptos que estamos aprendiendo.
+</div>
+
+<h2>El Store: analogías prácticas</h2>
+
+<p><strong>🏦 El banco.</strong> El <strong>state</strong> es la bóveda: ahí está la plata de verdad,
+y nadie entra a manotear billetes. Los <strong>getters</strong> son el home banking: te muestran
+información calculada sobre la bóveda (tu saldo, tu resumen) sin tocarla. Las
+<strong>actions</strong> son los cajeros: la única manera legítima de mover plata. Si cada cliente
+pudiera entrar a la bóveda a "acomodar" su dinero, el banco duraría una tarde.</p>
+
+<p><strong>🛠️ El pañol del instituto.</strong> Imaginen que cada aula guarda sus propias
+herramientas: nadie sabe dónde está nada, hay tres taladros perdidos y dos aulas se pelean por
+la misma pinza. La solución es el pañol: un depósito central con un encargado. ¿Necesitás algo?
+Se lo pedís al encargado (action). ¿Querés saber qué hay disponible? Mirás el inventario
+(getter). El store es el pañol de nuestros datos.</p>
+
+<p><strong>🧑‍🏫 La pizarra del aula vs. los papelitos.</strong> Props y emits son como pasarse
+papelitos de banco en banco: si el del fondo quiere enterarse, el papelito tiene que viajar por
+toda la fila (y alguno lo lee en el camino, y otro lo pierde). El store es la pizarra: el docente
+escribe una vez y <strong>todos la ven al instante</strong>, sin importar dónde estén sentados.
+Y cuando se actualiza la pizarra, se actualiza para todos a la vez.</p>
+
+<h2>Actions: crear y modificar estado</h2>
+
+<p>Las <strong>actions</strong> son los métodos del store. Son la <strong>única puerta de
+entrada</strong> que vamos a usar para modificar el state: crear datos nuevos, actualizarlos o
+eliminarlos. Dentro de una action accedemos al estado con <strong>this</strong>:</p>
+
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>actions: {
+  <span class="cm">// "Crea" nuevo estado: agrega un id al array de vistos</span>
+  markAsSeen(id: number) {
+    <span class="kw">if</span> (!<span class="kw">this</span>.seenIds.includes(id)) {
+      <span class="kw">this</span>.seenIds.push(id);
+    }
+  },
+
+  resetPokedex() {
+    <span class="kw">this</span>.seenIds = [];
+  },
+}</div>
+
+<p>Comparemos con lo que veníamos haciendo: antes, si una Card quería avisar
+"¡vieron este pokémon!", tenía que hacer <em>emit('seen', id)</em>, su padre lo escuchaba,
+quizás lo re-emitía hacia App.vue, y App.vue finalmente actualizaba un array que después bajaba
+por props a otros componentes. <strong>Ahora cualquier componente llama
+pokedex.markAsSeen(id) y listo</strong>: el dato cambia en el store y todos los interesados se
+enteran automáticamente.</p>
+
+<div class="box">
+<strong>Bonus para el futuro:</strong> las actions pueden ser <strong>async</strong>. Cuando
+consumamos APIs, el <em>fetch</em> va a vivir adentro de una action (igual que el
+<em>login()</em> de un store de autenticación real), no adentro del componente.
+</div>
+
+<h2>Getters: los "computed" del store</h2>
+
+<p>Los <strong>getters</strong> son datos <strong>derivados</strong> del state. No guardan
+información nueva: la <strong>calculan</strong> a partir de la que ya existe. ¿Les suena? Es
+exactamente la misma idea que <strong>computed()</strong> en nuestros componentes, con las
+mismas ventajas: están <strong>cacheados</strong> (solo se recalculan cuando cambia el state del
+que dependen) y siempre están actualizados.</p>
+
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>getters: {
+  <span class="cm">// Getter simple: recibe el state como argumento</span>
+  seenCount: (state) =&gt; state.seenIds.length,
+
+  <span class="cm">// Getter que usa otros getters: se escribe como método y usa "this"</span>
+  progress(): number {
+    <span class="kw">return</span> Math.round((<span class="kw">this</span>.seenCount / <span class="kw">this</span>.totalCount) * 100);
+  },
+
+  <span class="cm">// Getter con argumentos: devuelve una función</span>
+  isSeen: (state) =&gt; (id: number) =&gt; state.seenIds.includes(id),
+}</div>
+
+<p>La regla mental es: <strong>si el dato se puede calcular, no lo guardes: derivalo</strong>.
+No guardamos <em>seenCount</em> en el state, porque sería un dato duplicado que podría
+desincronizarse del array; lo derivamos con un getter. Igual que nunca guardaríamos
+<em>precioConIva</em> en un ref si ya tenemos <em>precio</em>.</p>
+
+<h2>Usando nuestro store en los componentes</h2>
+
+<p>Para consumir un store desde cualquier componente alcanzan dos líneas dentro de
+<em>&lt;script setup&gt;</em>:</p>
+
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div><span class="kw">import</span> { usePokedexStore } <span class="kw">from</span> <span class="str">'@/stores/pokedexStore'</span>;
+
+<span class="kw">const</span> pokedex = usePokedexStore();
+
+<span class="cm">// Leer state y getters:        pokedex.seenIds, pokedex.seenCount</span>
+<span class="cm">// Ejecutar actions:            pokedex.markAsSeen(25)</span></div>
+
+<p>Y en el template usamos el store como si fuera una variable más:
+<em>{{ pokedex.seenCount }}</em>.</p>
+
+<div class="box warn">
+<strong>⚠️ Cuidado con la desestructuración.</strong> Si hacemos
+<em>const { seenCount } = pokedex</em>, la variable <strong>pierde la reactividad</strong>
+(extraemos el valor "crudo", desconectado del store). Si queremos desestructurar state o
+getters, usamos el helper <strong>storeToRefs()</strong>:
+<div class="code" style="margin-bottom:0"><span class="kw">import</span> { storeToRefs } <span class="kw">from</span> <span class="str">'pinia'</span>;
+<span class="kw">const</span> { seenCount, progress } = storeToRefs(pokedex);  <span class="cm">// ✅ reactivo</span>
+<span class="kw">const</span> { markAsSeen } = pokedex;  <span class="cm">// las actions sí se pueden sacar directo</span></div>
+</div>
+
+<h2>Ejecutar código en el store: quitarle responsabilidad a los componentes</h2>
+
+<p>Miremos de nuevo la action <em>markAsSeen()</em>: el control de duplicados
+(<em>if (!this.seenIds.includes(id))</em>) vive <strong>adentro del store</strong>, no en los
+componentes. Esto es una decisión de diseño, y es importante entender por qué conviene:</p>
+
+<ul>
+  <li><strong>Una sola implementación.</strong> Si tres componentes pueden marcar un pokémon como
+  visto y la lógica viviera en cada uno, tendríamos tres copias del mismo código (y el día que
+  haya que cambiarla, alguien se va a olvidar de una). En el store se escribe una vez.</li>
+  <li><strong>Componentes "de presentación".</strong> El componente queda con una sola
+  responsabilidad: mostrar datos y delegar. Es más corto, más legible y más fácil de reutilizar.
+  El componente no sabe <em>cómo</em> se registra un avistamiento: solo pide que ocurra.</li>
+  <li><strong>Más fácil de testear y depurar.</strong> La lógica de negocio concentrada en el store
+  se puede probar sin renderizar ningún componente, y en las DevTools vemos cada action ejecutada
+  con nombre y apellido.</li>
+</ul>
+
+<div class="box tip">
+<strong>Regla práctica:</strong> si un componente empieza a tener lógica que decide
+<em>cómo cambian los datos compartidos</em>, esa lógica probablemente pertenezca a una action
+del store. El componente muestra y pide; el store decide y ejecuta.
+</div>
+<!-- ==================== PRACTICA ==================== -->
+<div class="part-divider">Parte práctica: construyendo una Pokédex 🔴</div>
+
+<p>Suficiente teoría: vamos a ensuciarnos las manos. El escenario es el sueño de cualquier
+entrenador: una <strong>Pokédex</strong>. La aplicación muestra una grilla de pokémons donde los
+que todavía no vimos aparecen como una silueta misteriosa (<strong>❓ ¿Quién es ese
+pokémon?</strong>). Al hacer click en uno, navegamos a su ficha y queda
+<strong>registrado como visto</strong>. Además:</p>
+
+<ul>
+  <li>El <strong>NavBar</strong> muestra un contador global: 👀 4 / 12.</li>
+  <li>La <strong>Home</strong> muestra una barra de progreso con el porcentaje de la Pokédex
+  completado y un botón para reiniciarla.</li>
+  <li>Por ahora <strong>no consumimos ninguna API</strong>: los datos viven en un archivo local.</li>
+</ul>
+
+<p>¿Por qué este escenario es perfecto para Pinia? Porque el dato "pokémons vistos" lo necesitan
+<strong>cuatro componentes que no son parientes directos</strong>: NavBar, HomeView, PokemonCard
+y PokemonView. Hacer esto con props y emits significaría subir y bajar datos por App.vue
+constantemente. Con un store, cada uno se sirve solo. 🍽️</p>
+
+<div class="box warn">
+<strong>Requisitos previos:</strong> esta guía asume un proyecto Vue 3 + TypeScript con
+<strong>Tailwind CSS</strong> ya instalado y <strong>Vue Router</strong> ya conocido
+(ver "Guía de uso Vue Router" de la cátedra).
+</div>
+
+<div class="step-title"><span class="num">Paso 0</span> — Proyecto base e instalación de Pinia</div>
+
+<p>Partimos de un proyecto creado con <em>npm create vue@latest</em> (con TypeScript). Al igual
+que Vue Router, Pinia es una librería oficial: el asistente de creación nos ofrece tildarla
+(<em>Pinia (state management)</em>). Si no la tildamos en su momento, la instalamos con npm:</p>
+
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>npm install pinia</div>
+
+<p>Luego se la presentamos a Vue en <span class="filename">src/main.ts</span>, igual que hicimos
+con el router: importamos <strong>createPinia</strong> y lo pasamos por <strong>app.use()</strong>:</p>
+
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div><span class="kw">import</span> { createApp } <span class="kw">from</span> <span class="str">'vue'</span>;
+<span class="kw">import</span> { createPinia } <span class="kw">from</span> <span class="str">'pinia'</span>;
+<span class="kw">import</span> router <span class="kw">from</span> <span class="str">'./routes'</span>;
+<span class="kw">import</span> App <span class="kw">from</span> <span class="str">'./App.vue'</span>;
+<span class="kw">import</span> <span class="str">'./assets/main.css'</span>;
+
+<span class="kw">const</span> app = createApp(App);
+
+app.use(createPinia()); <span class="cm">// ¡Activamos Pinia!</span>
+app.use(router);
+
+app.mount(<span class="str">'#app'</span>);</div>
+
+<p>¡Listo! Con esas dos líneas (el import y el <em>app.use(createPinia())</em>) ya tenemos Pinia
+funcionando. Todo lo que sigue es construir nuestra aplicación. La estructura final del proyecto
+va a ser esta (los archivos los vamos creando paso a paso):</p>
+
+<div class="code">src/
+├── assets/main.css          → import de Tailwind
+├── components/
+│   ├── NavBar.vue           → contador global (lee el store)
+│   └── PokemonCard.vue      → card individual (props + store)
+├── data/
+│   └── pokemons.ts          → datos locales (sin API)
+├── stores/
+│   └── pokedexStore.ts      → ⭐ nuestro store
+├── types/
+│   └── pokemon.ts           → interface Pokemon
+├── views/
+│   ├── HomeView.vue         → progreso de la Pokédex
+│   ├── PokedexView.vue      → grilla de pokémons
+│   └── PokemonView.vue      → ficha individual
+├── App.vue
+├── main.ts
+└── routes.ts</div>
+
+<div class="step-title"><span class="num">Paso 1</span> — El tipo y los datos</div>
+
+<p>Como buenos programadores TypeScript, primero definimos la forma de nuestros datos. Creamos
+la carpeta <strong>/src/types</strong> con el archivo
+<span class="filename">src/types/pokemon.ts</span>:</p>
+
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div><span class="kw">export interface</span> <span class="fname">Pokemon</span> {
+  id: number;
+  name: string;
+  type: string;
+  emoji: string;
+  description: string;
+}</div>
+
+<p>Y nuestros datos locales en <span class="filename">src/data/pokemons.ts</span> (recordemos:
+por ahora nada de APIs, los pokémons viven acá):</p>
+
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div><span class="kw">import type</span> { Pokemon } <span class="kw">from</span> <span class="str">'@/types/pokemon'</span>;
+
+<span class="cm">// Datos locales: por ahora no consumimos ninguna API.</span>
+<span class="kw">export const</span> pokemons: Pokemon[] = [
+  { id: 1, name: <span class="str">'Bulbasaur'</span>, type: <span class="str">'Planta'</span>, emoji: <span class="str">'🌱'</span>, description: <span class="str">'Lleva una semilla en el lomo desde que nace. Crece con él.'</span> },
+  { id: 4, name: <span class="str">'Charmander'</span>, type: <span class="str">'Fuego'</span>, emoji: <span class="str">'🔥'</span>, description: <span class="str">'La llama de su cola indica su estado de salud y de ánimo.'</span> },
+  { id: 7, name: <span class="str">'Squirtle'</span>, type: <span class="str">'Agua'</span>, emoji: <span class="str">'💧'</span>, description: <span class="str">'Se esconde en su caparazón y ataca lanzando chorros de agua.'</span> },
+  { id: 25, name: <span class="str">'Pikachu'</span>, type: <span class="str">'Eléctrico'</span>, emoji: <span class="str">'⚡'</span>, description: <span class="str">'Almacena electricidad en sus mejillas. Mascota oficial de la franquicia.'</span> },
+  { id: 39, name: <span class="str">'Jigglypuff'</span>, type: <span class="str">'Hada'</span>, emoji: <span class="str">'🎤'</span>, description: <span class="str">'Su canción hace dormir a cualquiera... y luego se enoja.'</span> },
+  { id: 52, name: <span class="str">'Meowth'</span>, type: <span class="str">'Normal'</span>, emoji: <span class="str">'🪙'</span>, description: <span class="str">'Adora los objetos brillantes. Junta monedas por la noche.'</span> },
+  { id: 54, name: <span class="str">'Psyduck'</span>, type: <span class="str">'Agua'</span>, emoji: <span class="str">'🦆'</span>, description: <span class="str">'Sufre dolores de cabeza constantes que despiertan poderes psíquicos.'</span> },
+  { id: 66, name: <span class="str">'Machop'</span>, type: <span class="str">'Lucha'</span>, emoji: <span class="str">'💪'</span>, description: <span class="str">'Levanta cien veces su propio peso para entrenar todos los días.'</span> },
+  { id: 94, name: <span class="str">'Gengar'</span>, type: <span class="str">'Fantasma'</span>, emoji: <span class="str">'👻'</span>, description: <span class="str">'Se esconde en las sombras y se ríe de sus travesuras.'</span> },
+  { id: 133, name: <span class="str">'Eevee'</span>, type: <span class="str">'Normal'</span>, emoji: <span class="str">'🦊'</span>, description: <span class="str">'Su código genético inestable le permite evolucionar de muchas formas.'</span> },
+  { id: 143, name: <span class="str">'Snorlax'</span>, type: <span class="str">'Normal'</span>, emoji: <span class="str">'😴'</span>, description: <span class="str">'Come 400 kg de comida por día y luego duerme. Un ídolo.'</span> },
+  { id: 150, name: <span class="str">'Mewtwo'</span>, type: <span class="str">'Psíquico'</span>, emoji: <span class="str">'🧬'</span>, description: <span class="str">'Creado por ingeniería genética. Increíblemente poderoso.'</span> },
+];</div>
+
+<div class="step-title"><span class="num">Paso 2</span> — ⭐ El store</div>
+
+<p>Llegó el momento estelar. Creamos la carpeta <strong>/src/stores</strong> y adentro el archivo
+<span class="filename">src/stores/pokedexStore.ts</span>. Leelo con calma: acá están el
+<strong>state</strong>, los <strong>getters</strong> y las <strong>actions</strong> de los que
+hablamos en la teoría, todos juntos y trabajando en equipo:</p>
+
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div><span class="kw">import</span> { defineStore } <span class="kw">from</span> <span class="str">'pinia'</span>;
+<span class="kw">import type</span> { Pokemon } <span class="kw">from</span> <span class="str">'@/types/pokemon'</span>;
+<span class="kw">import</span> { pokemons } <span class="kw">from</span> <span class="str">'@/data/pokemons'</span>;
+
+<span class="kw">interface</span> <span class="fname">PokedexState</span> {
+  pokemons: Pokemon[];
+  seenIds: number[];
+}
+
+<span class="kw">export const</span> <span class="fname">usePokedexStore</span> = defineStore(<span class="str">'pokedex'</span>, {
+  <span class="cm">// STATE: la única fuente de verdad de nuestra aplicación.</span>
+  state: (): PokedexState =&gt; ({
+    pokemons: pokemons,
+    seenIds: [],
+  }),
+
+  <span class="cm">// GETTERS: datos derivados del state (como los computed de un componente).</span>
+  getters: {
+    totalCount: (state) =&gt; state.pokemons.length,
+
+    seenCount: (state) =&gt; state.seenIds.length,
+
+    <span class="cm">// Porcentaje de progreso de la Pokédex (0 a 100).</span>
+    progress(): number {
+      <span class="kw">if</span> (<span class="kw">this</span>.totalCount === 0) <span class="kw">return</span> 0;
+      <span class="kw">return</span> Math.round((<span class="kw">this</span>.seenCount / <span class="kw">this</span>.totalCount) * 100);
+    },
+
+    seenPokemons: (state) =&gt;
+      state.pokemons.filter((p) =&gt; state.seenIds.includes(p.id)),
+
+    <span class="cm">// Getter dinámico: recibe un argumento y devuelve un booleano.</span>
+    isSeen: (state) =&gt; (id: number) =&gt; state.seenIds.includes(id),
+
+    <span class="cm">// Helper para buscar un pokémon por su id.</span>
+    getPokemonById: (state) =&gt; (id: number): Pokemon | undefined =&gt;
+      state.pokemons.find((p) =&gt; p.id === id),
+  },
+
+  <span class="cm">// ACTIONS: la única puerta de entrada para modificar el state.</span>
+  actions: {
+    markAsSeen(id: number) {
+      <span class="cm">// Evitamos duplicados: si ya fue visto, no hacemos nada.</span>
+      <span class="kw">if</span> (!<span class="kw">this</span>.seenIds.includes(id)) {
+        <span class="kw">this</span>.seenIds.push(id);
+      }
+    },
+
+    resetPokedex() {
+      <span class="kw">this</span>.seenIds = [];
+    },
+  },
+});</div>
+
+<p>Detalles para charlar en clase:</p>
+<ul>
+  <li><strong>El state tiene dos datos:</strong> la lista completa de pokémons y un array
+  <em>seenIds</em> con los ids ya vistos. Nada más: todo lo demás (contadores, porcentaje,
+  filtrados) <strong>se deriva</strong> con getters.</li>
+  <li><strong>progress</strong> está escrito como método porque necesita usar otros getters via
+  <em>this</em> (como vimos en la teoría).</li>
+  <li><strong>isSeen</strong> y <strong>getPokemonById</strong> son getters con argumentos:
+  devuelven una función. Los vamos a usar como <em>pokedex.isSeen(25)</em>.</li>
+  <li><strong>markAsSeen</strong> valida duplicados <strong>adentro del store</strong>: ningún
+  componente necesita conocer esa regla. Responsabilidad al store, componentes a dieta. 💪</li>
+</ul>
+
+<div class="step-title"><span class="num">Paso 3</span> — Las rutas</div>
+
+<p>Configuramos las rutas tal como aprendimos en la guía de Vue Router, en
+<span class="filename">src/routes.ts</span>. Tres rutas: la home, la grilla y la ficha con
+parámetro dinámico <em>:id</em>:</p>
+
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div><span class="kw">import</span> { createRouter, createWebHistory, <span class="kw">type</span> RouteRecordRaw } <span class="kw">from</span> <span class="str">'vue-router'</span>;
+<span class="kw">import</span> HomeView <span class="kw">from</span> <span class="str">'./views/HomeView.vue'</span>;
+
+<span class="kw">const</span> routes: Array&lt;RouteRecordRaw&gt; = [
+  {
+    path: <span class="str">'/'</span>,
+    name: <span class="str">'home'</span>,
+    component: HomeView,
+  },
+  {
+    path: <span class="str">'/pokedex'</span>,
+    name: <span class="str">'pokedex'</span>,
+    component: () =&gt; <span class="kw">import</span>(<span class="str">'./views/PokedexView.vue'</span>),
+  },
+  {
+    path: <span class="str">'/pokemon/:id'</span>,
+    name: <span class="str">'pokemon'</span>,
+    component: () =&gt; <span class="kw">import</span>(<span class="str">'./views/PokemonView.vue'</span>),
+  },
+];
+
+<span class="kw">const</span> router = createRouter({
+  history: createWebHistory(<span class="kw">import</span>.meta.env.BASE_URL),
+  routes,
+});
+
+<span class="kw">export default</span> router;</div>
+
+<p>(El <em>router</em> ya quedó registrado en <em>main.ts</em> en el Paso 0.)</p>
+<div class="step-title"><span class="num">Paso 4</span> — App.vue y el NavBar</div>
+
+<p>Nuestro <span class="filename">src/App.vue</span> es mínimo: el NavBar arriba y el
+<strong>&lt;RouterView&gt;</strong> donde se renderizan las vistas:</p>
+
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>&lt;script setup lang="ts"&gt;
+<span class="kw">import</span> NavBar <span class="kw">from</span> <span class="str">'@/components/NavBar.vue'</span>;
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="min-h-screen bg-zinc-100"&gt;
+    &lt;NavBar /&gt;
+    &lt;main class="max-w-5xl mx-auto p-6"&gt;
+      &lt;RouterView /&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</div>
+
+<p>Y ahora el primer consumidor del store: <span class="filename">src/components/NavBar.vue</span>.
+Pensemos un segundo cómo lo hubiéramos hecho antes: App.vue tendría el array de vistos en un
+<em>ref</em>, se lo pasaría al NavBar por una prop <em>:seen-count</em>... y cada vista que
+quisiera modificarlo tendría que emitir hacia App.vue. Ahora el NavBar abre el store y se sirve
+solo:</p>
+
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>&lt;script setup lang="ts"&gt;
+<span class="kw">import</span> { usePokedexStore } <span class="kw">from</span> <span class="str">'@/stores/pokedexStore'</span>;
+
+<span class="cm">// Antes, para mostrar este contador acá, App.vue debería habernos</span>
+<span class="cm">// pasado los datos por props. Ahora el NavBar se sirve solo del store.</span>
+<span class="kw">const</span> pokedex = usePokedexStore();
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;nav class="bg-red-600 text-white shadow-lg"&gt;
+    &lt;div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between"&gt;
+      &lt;RouterLink to="/" class="text-xl font-bold tracking-wide"&gt;
+        🔴 Pokédex ITS
+      &lt;/RouterLink&gt;
+
+      &lt;div class="flex items-center gap-6"&gt;
+        &lt;RouterLink to="/" class="hover:underline"&gt;Inicio&lt;/RouterLink&gt;
+        &lt;RouterLink to="/pokedex" class="hover:underline"&gt;Pokédex&lt;/RouterLink&gt;
+
+        <span class="cm">&lt;!-- Contador global: lee getters del store --&gt;</span>
+        &lt;span class="bg-white/20 px-3 py-1 rounded-full text-sm font-semibold"&gt;
+          👀 {{ pokedex.seenCount }} / {{ pokedex.totalCount }}
+        &lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/template&gt;</div>
+
+<p>Fíjense la magia: el NavBar muestra <em>pokedex.seenCount</em> y
+<strong>nadie le pasó nada por props</strong>. Cuando cualquier componente de la aplicación
+marque un pokémon como visto, este contador se va a actualizar solo.</p>
+
+<div class="step-title"><span class="num">Paso 5</span> — La grilla: PokedexView y PokemonCard</div>
+
+<p>La vista <span class="filename">src/views/PokedexView.vue</span> recorre los pokémons del
+store y renderiza una card por cada uno:</p>
+
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>&lt;script setup lang="ts"&gt;
+<span class="kw">import</span> PokemonCard <span class="kw">from</span> <span class="str">'@/components/PokemonCard.vue'</span>;
+<span class="kw">import</span> { usePokedexStore } <span class="kw">from</span> <span class="str">'@/stores/pokedexStore'</span>;
+
+<span class="kw">const</span> pokedex = usePokedexStore();
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;section&gt;
+    &lt;h1 class="text-3xl font-bold text-zinc-800 mb-1"&gt;Pokédex 📕&lt;/h1&gt;
+    &lt;p class="text-zinc-500 mb-6"&gt;
+      Hacé click en un pokémon para verlo de cerca (y registrarlo como visto).
+    &lt;/p&gt;
+
+    &lt;div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"&gt;
+      <span class="cm">&lt;!-- La lista viene del store; cada card recibe su pokémon por props --&gt;</span>
+      &lt;PokemonCard
+        v-for="pokemon in pokedex.pokemons"
+        :key="pokemon.id"
+        :pokemon="pokemon"
+      /&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/template&gt;</div>
+
+<p>Y acá viene un punto clave de la clase:
+<span class="filename">src/components/PokemonCard.vue</span> recibe su pokémon
+<strong>por props</strong>. ¿No habíamos dicho que Pinia reemplazaba a las props? ¡No! Dijimos
+que <strong>conviven</strong>: la card es un componente de presentación que renderiza "su" ítem
+de una lista — caso ideal de props. Pero para saber si ese pokémon ya fue visto (estado global),
+consulta el getter <em>isSeen</em> del store:</p>
+
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>&lt;script setup lang="ts"&gt;
+<span class="kw">import type</span> { Pokemon } <span class="kw">from</span> <span class="str">'@/types/pokemon'</span>;
+<span class="kw">import</span> { usePokedexStore } <span class="kw">from</span> <span class="str">'@/stores/pokedexStore'</span>;
+
+<span class="cm">// Las props siguen existiendo y siguen siendo útiles:</span>
+<span class="cm">// este componente es "de presentación", recibe SU pokémon del padre.</span>
+defineProps&lt;{ pokemon: Pokemon }&gt;();
+
+<span class="cm">// Pero el estado global (¿fue visto o no?) lo consultamos al store.</span>
+<span class="kw">const</span> pokedex = usePokedexStore();
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;RouterLink
+    :to="`/pokemon/${pokemon.id}`"
+    class="block bg-white rounded-xl shadow hover:shadow-lg hover:-translate-y-1 transition-all p-4 text-center"
+  &gt;
+    <span class="cm">&lt;!-- Pokémon ya visto: mostramos sus datos --&gt;</span>
+    &lt;template v-if="pokedex.isSeen(pokemon.id)"&gt;
+      &lt;p class="text-5xl mb-2"&gt;{{ pokemon.emoji }}&lt;/p&gt;
+      &lt;p class="font-bold text-zinc-800"&gt;{{ pokemon.name }}&lt;/p&gt;
+      &lt;span class="inline-block mt-1 text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full"&gt;
+        {{ pokemon.type }}
+      &lt;/span&gt;
+    &lt;/template&gt;
+
+    <span class="cm">&lt;!-- Pokémon no visto: misterio total --&gt;</span>
+    &lt;template v-else&gt;
+      &lt;p class="text-5xl mb-2 grayscale opacity-40"&gt;❓&lt;/p&gt;
+      &lt;p class="font-bold text-zinc-400"&gt;#{{ String(pokemon.id).padStart(3, '0') }}&lt;/p&gt;
+      &lt;span class="inline-block mt-1 text-xs bg-zinc-100 text-zinc-400 px-2 py-0.5 rounded-full"&gt;
+        ¿Quién es?
+      &lt;/span&gt;
+    &lt;/template&gt;
+  &lt;/RouterLink&gt;
+&lt;/template&gt;</div>
+
+<div class="step-title"><span class="num">Paso 6</span> — La ficha: PokemonView y nuestra primera action</div>
+
+<p>En <span class="filename">src/views/PokemonView.vue</span> pasa lo más importante de la
+aplicación: al montarse la vista, disparamos la action <strong>markAsSeen()</strong>. Leemos el
+<em>:id</em> de la URL con <em>useRoute()</em> (como vimos en la guía de Router) y buscamos el
+pokémon con el getter <em>getPokemonById</em>:</p>
+
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>&lt;script setup lang="ts"&gt;
+<span class="kw">import</span> { computed, onMounted } <span class="kw">from</span> <span class="str">'vue'</span>;
+<span class="kw">import</span> { useRoute } <span class="kw">from</span> <span class="str">'vue-router'</span>;
+<span class="kw">import</span> { usePokedexStore } <span class="kw">from</span> <span class="str">'@/stores/pokedexStore'</span>;
+
+<span class="kw">const</span> route = useRoute();
+<span class="kw">const</span> pokedex = usePokedexStore();
+
+<span class="kw">const</span> id = computed(() =&gt; Number(route.params.id));
+<span class="kw">const</span> pokemon = computed(() =&gt; pokedex.getPokemonById(id.value));
+
+<span class="cm">// Al entrar a esta vista, "avistamos" al pokémon: disparamos la action.</span>
+<span class="cm">// Antes hubiéramos tenido que emitir un evento hasta App.vue... 😮‍💨</span>
+onMounted(() =&gt; {
+  pokedex.markAsSeen(id.value);
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;section v-if="pokemon" class="bg-white rounded-2xl shadow p-8 text-center max-w-md mx-auto"&gt;
+    &lt;p class="text-8xl mb-4"&gt;{{ pokemon.emoji }}&lt;/p&gt;
+
+    &lt;p class="text-sm text-zinc-400 font-mono"&gt;
+      #{{ String(pokemon.id).padStart(3, '0') }}
+    &lt;/p&gt;
+    &lt;h1 class="text-3xl font-bold text-zinc-800"&gt;{{ pokemon.name }}&lt;/h1&gt;
+
+    &lt;span class="inline-block mt-2 bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-semibold"&gt;
+      Tipo: {{ pokemon.type }}
+    &lt;/span&gt;
+
+    &lt;p class="mt-4 text-zinc-600"&gt;{{ pokemon.description }}&lt;/p&gt;
+
+    &lt;p class="mt-4 text-green-600 font-semibold text-sm"&gt;
+      ✅ ¡Registrado en tu Pokédex!
+    &lt;/p&gt;
+
+    &lt;RouterLink
+      to="/pokedex"
+      class="inline-block mt-6 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
+    &gt;
+      ← Volver a la Pokédex
+    &lt;/RouterLink&gt;
+  &lt;/section&gt;
+
+  &lt;section v-else class="text-center text-zinc-500 mt-12"&gt;
+    &lt;p class="text-6xl mb-4"&gt;🕵️&lt;/p&gt;
+    &lt;p&gt;Ese pokémon no existe en esta Pokédex...&lt;/p&gt;
+    &lt;RouterLink to="/pokedex" class="text-red-600 font-semibold hover:underline"&gt;
+      Volver
+    &lt;/RouterLink&gt;
+  &lt;/section&gt;
+&lt;/template&gt;</div>
+
+<p>Repasemos la jugada completa, porque acá está toda la magia de Pinia: el usuario entra a
+<em>/pokemon/25</em> → la vista ejecuta <em>pokedex.markAsSeen(25)</em> → el state cambia →
+<strong>automáticamente</strong> el contador del NavBar suma uno, la barra de progreso de la
+Home crece y la card de Pikachu deja de ser una silueta. Cuatro componentes actualizados con
+<strong>una sola línea</strong>, sin una prop ni un emit de por medio. 🤯</p>
+
+<div class="step-title"><span class="num">Paso 7</span> — HomeView: storeToRefs y el botón de reinicio</div>
+
+<p>Para terminar, <span class="filename">src/views/HomeView.vue</span> nos sirve para practicar
+<strong>storeToRefs()</strong> (desestructurar sin perder reactividad) y para disparar la action
+<em>resetPokedex()</em> desde un botón:</p>
+
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>&lt;script setup lang="ts"&gt;
+<span class="kw">import</span> { storeToRefs } <span class="kw">from</span> <span class="str">'pinia'</span>;
+<span class="kw">import</span> { usePokedexStore } <span class="kw">from</span> <span class="str">'@/stores/pokedexStore'</span>;
+
+<span class="kw">const</span> pokedex = usePokedexStore();
+
+<span class="cm">// storeToRefs: para desestructurar state y getters SIN perder reactividad.</span>
+<span class="kw">const</span> { seenCount, totalCount, progress, seenPokemons } = storeToRefs(pokedex);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;section class="bg-white rounded-2xl shadow p-8"&gt;
+    &lt;h1 class="text-3xl font-bold text-zinc-800 mb-2"&gt;
+      ¡Bienvenido, entrenador! 👋
+    &lt;/h1&gt;
+    &lt;p class="text-zinc-500 mb-6"&gt;
+      Tu misión: completar la Pokédex. Entrá a la sección
+      &lt;RouterLink to="/pokedex" class="text-red-600 font-semibold hover:underline"&gt;Pokédex&lt;/RouterLink&gt;
+      y hacé click en cada pokémon para registrarlo.
+    &lt;/p&gt;
+
+    <span class="cm">&lt;!-- Barra de progreso alimentada por el getter "progress" --&gt;</span>
+    &lt;div class="mb-2 flex justify-between text-sm text-zinc-600"&gt;
+      &lt;span&gt;Progreso: {{ seenCount }} de {{ totalCount }} pokémons vistos&lt;/span&gt;
+      &lt;span class="font-bold"&gt;{{ progress }}%&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="w-full bg-zinc-200 rounded-full h-4 overflow-hidden"&gt;
+      &lt;div
+        class="bg-red-500 h-4 rounded-full transition-all duration-500"
+        :style="{ width: progress + '%' }"
+      &gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    <span class="cm">&lt;!-- Últimos avistamientos --&gt;</span>
+    &lt;div v-if="seenPokemons.length &gt; 0" class="mt-6"&gt;
+      &lt;h2 class="font-semibold text-zinc-700 mb-2"&gt;Ya viste a:&lt;/h2&gt;
+      &lt;div class="flex flex-wrap gap-2"&gt;
+        &lt;span
+          v-for="p in seenPokemons"
+          :key="p.id"
+          class="bg-zinc-100 px-3 py-1 rounded-full text-sm"
+        &gt;
+          {{ p.emoji }} {{ p.name }}
+        &lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    <span class="cm">&lt;!-- Botón que dispara una action --&gt;</span>
+    &lt;button
+      v-if="seenCount &gt; 0"
+      @click="pokedex.resetPokedex()"
+      class="mt-6 bg-zinc-800 text-white px-4 py-2 rounded-lg hover:bg-zinc-700 transition-colors"
+    &gt;
+      🔄 Reiniciar Pokédex
+    &lt;/button&gt;
+  &lt;/section&gt;
+&lt;/template&gt;</div>
+
+<div class="step-title"><span class="num">Paso 8</span> — ¡A probar!</div>
+
+<p>Levantamos el servidor de desarrollo:</p>
+
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>npm run dev</div>
+
+<p>El recorrido de prueba que vamos a hacer en clase:</p>
+<ul>
+  <li>En la Home, la barra de progreso arranca en <strong>0%</strong> y el NavBar muestra
+  <strong>👀 0 / 12</strong>.</li>
+  <li>Vamos a la Pokédex: doce siluetas misteriosas. 🕵️</li>
+  <li>Hacemos click en una: se abre la ficha, aparece "✅ ¡Registrado en tu Pokédex!" y el
+  contador del NavBar ya dice <strong>1 / 12</strong> sin que nadie le avisara.</li>
+  <li>Volvemos a la grilla: la card revelada muestra al pokémon con su tipo.</li>
+  <li>En la Home: la barra de progreso avanzó y aparece la lista "Ya viste a:". El botón
+  <strong>🔄 Reiniciar Pokédex</strong> dispara la action <em>resetPokedex()</em> y todo vuelve
+  a cero, en todos los componentes a la vez.</li>
+</ul>
+
+<div class="box tip">
+<strong>Tip de oro:</strong> abran las <strong>Vue DevTools</strong> del navegador (pestaña
+Pinia 🍍). Van a poder ver el state del store en vivo, cómo cambia <em>seenIds</em> con cada
+click, e incluso editarlo a mano. Es la mejor herramienta para entender qué está pasando.
+</div>
+
+<h2>Conclusión</h2>
+
+<p>Pinia nos da un lugar central, reactivo y ordenado para el estado que comparten muchos
+componentes: el <strong>state</strong> es la única fuente de verdad, los <strong>getters</strong>
+derivan información (como los computed) y las <strong>actions</strong> concentran la lógica que
+modifica los datos, quitándole responsabilidad a los componentes. Las props y los emits siguen
+siendo la herramienta correcta para la comunicación directa padre–hijo y los componentes de
+presentación — ahora sabemos elegir la herramienta según el problema.</p>
+
+<p>En las próximas clases vamos a darle superpoderes a este store: las actions van a dejar de
+leer un archivo local para <strong>consumir una API real</strong>... y la Pokédex se va a poner
+seria. 🍍</p>
+</body>
+</html>

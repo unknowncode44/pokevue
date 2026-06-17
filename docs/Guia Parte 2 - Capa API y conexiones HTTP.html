@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guía Parte 2 — Capa API y conexiones HTTP</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
+    color: #3c4043; font-size: 11pt; line-height: 1.55; margin: 0;
+    max-width: 175mm; margin-left: auto; margin-right: auto; padding: 10mm;
+  }
+  @media print { body { padding: 0; max-width: none; } }
+  h1, h2, h3 { color: #202124; }
+  h2 { font-size: 14pt; margin-top: 26px; margin-bottom: 8px; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin-top: 20px; margin-bottom: 6px; page-break-after: avoid; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  strong { color: #202124; }
+  .cover { page-break-after: always; text-align: right; }
+  .logo-text { display: inline-block; text-align: center; margin-bottom: 10px; }
+  .logo-text .its { font-size: 26pt; font-weight: 800; color: #8dc63f; letter-spacing: 1px; }
+  .logo-text .city { font-size: 26pt; font-weight: 300; color: #9aa0a6; }
+  .logo-text .sub { font-size: 8.5pt; font-weight: bold; color: #2e6da4; letter-spacing: 2px; }
+  .cover .header-lines { font-weight: bold; font-size: 13pt; line-height: 1.5; }
+  .cover .header-lines .normal { font-weight: normal; }
+  .hero {
+    margin: 80px auto 30px auto; background: #1a2634; border-radius: 6px;
+    width: 100%; padding: 60px 0; text-align: center;
+  }
+  .hero .icon { font-size: 58pt; line-height: 1; }
+  .hero .brand { font-size: 30pt; color: #fdd35c; font-weight: bold; margin-top: 14px; letter-spacing: 1px; }
+  .hero .tagline { color: #42b883; font-size: 13pt; margin-top: 8px; }
+  .cover .subtitle { text-align: center; font-size: 13pt; color: #3c4043; margin-top: 26px; }
+  .code {
+    background: #1f2335; color: #c8d3f5; border-radius: 8px; padding: 14px 18px;
+    font-family: 'Consolas', 'Liberation Mono', monospace; font-size: 9pt;
+    line-height: 1.5; margin: 12px 0; white-space: pre-wrap; page-break-inside: avoid;
+  }
+  .code.allow-break { page-break-inside: auto; }
+  .dots { margin-bottom: 8px; font-size: 10pt; letter-spacing: 2px; }
+  .dots span.r { color: #ff5f56; } .dots span.y { color: #ffbd2e; } .dots span.g { color: #27c93f; }
+  .code .cm { color: #7dcf85; font-style: italic; }
+  .code .str { color: #f0a36e; }
+  .code .kw { color: #82aaff; }
+  .code .fname { color: #89ddff; }
+  .filename {
+    font-family: 'Consolas', 'Liberation Mono', monospace; font-size: 9.5pt;
+    background: #eef1f5; border-radius: 4px; padding: 2px 8px; display: inline-block;
+    margin-top: 14px; color: #1a2634; font-weight: bold;
+  }
+  table.cmp { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 10pt; page-break-inside: avoid; }
+  table.cmp th, table.cmp td { border: 1px solid #d5dae2; padding: 7px 10px; text-align: left; vertical-align: top; }
+  table.cmp th { background: #1a2634; color: #fff; }
+  table.cmp tr:nth-child(even) td { background: #f4f6f9; }
+  .box { border-left: 4px solid #42b883; background: #f0faf5; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0; page-break-inside: avoid; }
+  .box.warn { border-left-color: #f0a36e; background: #fdf6ef; }
+  .box.tip { border-left-color: #82aaff; background: #f0f4fd; }
+  .step-title {
+    background: #1a2634; color: #fff; border-radius: 6px; padding: 8px 14px;
+    font-size: 12.5pt; font-weight: bold; margin-top: 28px; page-break-after: avoid;
+  }
+  .step-title .num { color: #fdd35c; }
+  .part-divider {
+    page-break-before: always; background: #42b883; color: #fff; border-radius: 6px;
+    padding: 16px 20px; font-size: 16pt; font-weight: bold; margin-bottom: 18px;
+  }
+  .layers {
+    font-family: 'Consolas', monospace; background: #f4f6f9; border: 1px solid #d5dae2;
+    border-radius: 8px; padding: 16px; font-size: 10pt; line-height: 1.7; margin: 14px 0;
+  }
+  .layers b { color: #1a2634; }
+  .small { font-size: 9pt; color: #70757a; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo-text">
+    <span class="its">ITS</span> <span class="city">CIPOLLETTI</span><br>
+    <span class="sub">INSTITUTO TÉCNICO SUPERIOR</span>
+  </div>
+  <div class="header-lines">
+    Tecnicatura Superior en Desarrollo de Software Full Stack<br>
+    Segundo Año<br>
+    <span class="normal"><strong>Materia:</strong> Programación Front-End</span><br>
+    <span class="normal"><strong>Profesor:</strong> Matías Orellana</span>
+  </div>
+  <div class="hero">
+    <div class="icon">🌐</div>
+    <div class="brand">Capa API + Stores</div>
+    <div class="tagline">Conectando nuestra app a un servidor real</div>
+  </div>
+  <div class="subtitle">Guía Parte 2 — Conexiones HTTP con Axios<br>
+  <span class="small">Vue 3 + TypeScript + Pinia + Axios · consumiendo la PokeAPI</span></div>
+</div>
+
+<p>En la <strong>Parte 1</strong> construimos una Pokédex cuyos datos vivían en un archivo local
+(<span class="filename">data/pokemons.ts</span>). Era cómodo para aprender Pinia, pero irreal:
+en una app de verdad los datos están en un <strong>servidor</strong>, y los pedimos por internet.
+Hoy damos ese salto. Vamos a <strong>traer los pokémons desde un servidor real</strong>
+(la <strong>PokeAPI</strong>, una API pública y gratuita) y, de paso, a organizar ese código en
+<strong>capas</strong>, como se hace en proyectos profesionales.</p>
+
+<h2>Abordaremos los siguientes temas:</h2>
+<ul>
+  <li>¿Qué es una API y qué significa "pedir datos por HTTP"?</li>
+  <li>Axios: por qué usamos una librería en lugar de <em>fetch</em> pelado.</li>
+  <li>El problema de poner todo en el componente.</li>
+  <li>La arquitectura en capas: Vista → Store → Controller → Cliente HTTP.</li>
+  <li>Capa 1: el cliente HTTP compartido (interceptores y variables de entorno).</li>
+  <li>Capa 2: controllers y tipos (dato "crudo" vs. modelo de dominio).</li>
+  <li>Capa 3: el store con <em>loading</em> y <em>error</em>.</li>
+  <li>Capa 4: las vistas y sus estados (cargando, error, vacío, datos).</li>
+  <li>Estrategias de paginación y su impacto en UX y rendimiento.</li>
+  <li><strong>Práctica:</strong> migramos la Pokédex de datos locales a la PokeAPI, paso a paso.</li>
+</ul>
+
+<h2>¿Qué es una API y qué es HTTP?</h2>
+<p>Una <strong>API</strong> (Interfaz de Programación de Aplicaciones) es, para nosotros, un
+<strong>servidor que nos presta datos</strong>. Le hacemos un pedido a una dirección (URL) y nos
+responde, casi siempre, con un texto en formato <strong>JSON</strong> (la misma estructura de
+objetos y arrays que usamos en JavaScript).</p>
+<p>Ese pedido viaja por <strong>HTTP</strong>, el protocolo de la web. Cada pedido tiene un
+<strong>verbo</strong> que indica la intención:</p>
+<ul>
+  <li><strong>GET</strong> → traer/leer datos. <em>("dame la lista de pokémons")</em></li>
+  <li><strong>POST</strong> → crear algo nuevo.</li>
+  <li><strong>PUT / PATCH</strong> → modificar algo existente.</li>
+  <li><strong>DELETE</strong> → borrar.</li>
+</ul>
+<div class="box">
+<strong>Nuestra API de hoy:</strong> la PokeAPI (<span class="small">https://pokeapi.co</span>)
+es <strong>pública</strong> (no necesita usuario ni contraseña) y de <strong>solo lectura</strong>
+(solo responde a GET). Perfecta para enfocarnos en lo importante: cómo pedir datos y mostrarlos
+sin romper nada. Dos endpoints que vamos a usar:
+<br>• <span class="small">GET /pokemon?limit=20&amp;offset=0</span> → la lista (paginada).
+<br>• <span class="small">GET /pokemon/25</span> → el detalle de un pokémon.
+</div>
+
+<h2>Axios vs. fetch</h2>
+<p>El navegador ya trae <em>fetch()</em> para hacer pedidos HTTP. Entonces, ¿para qué sumamos
+<strong>Axios</strong>? Porque nos ahorra trabajo repetitivo en proyectos reales:</p>
+<table class="cmp">
+  <tr><th></th><th>fetch (nativo)</th><th>Axios</th></tr>
+  <tr><td><strong>Convertir a JSON</strong></td><td>Manual: <em>await res.json()</em> en cada llamada.</td><td>Automático: el JSON ya viene en <em>res.data</em>.</td></tr>
+  <tr><td><strong>Errores HTTP (404, 500)</strong></td><td>NO los considera error; hay que revisar <em>res.ok</em> a mano.</td><td>Lanza una excepción automáticamente. Más fácil de capturar.</td></tr>
+  <tr><td><strong>Config compartida</strong></td><td>Hay que repetir URL base, headers y timeout en cada llamada.</td><td>Una instancia con <em>baseURL</em>, <em>timeout</em> y <em>headers</em> para toda la app.</td></tr>
+  <tr><td><strong>Interceptores</strong></td><td>No tiene.</td><td>Sí: código que corre antes/después de cada pedido.</td></tr>
+</table>
+
+<h2>El problema de poner todo en el componente</h2>
+<p>La tentación del principiante es hacer el <em>fetch</em> directamente adentro del componente
+que muestra los datos. Funciona... para un componente. Pero en una app que crece aparecen
+problemas: la URL del servidor queda repetida en diez archivos, cada componente arma su propio
+<em>loading</em> y maneja errores a su manera, y el día que el backend cambia una dirección hay
+que salir a cazar el cambio por todos lados.</p>
+<p>La solución profesional es <strong>separar responsabilidades en capas</strong>, donde cada capa
+hace una sola cosa y las dependencias fluyen en <strong>una sola dirección</strong>:</p>
+<div class="layers">
+<b>Vista</b> (qué ve el usuario; feedback, loading, errores en pantalla)<br>
+&nbsp;&nbsp;└─▶ <b>Store</b> (estado de la app: data, isLoading, error)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─▶ <b>Controller</b> (HTTP por endpoint; conoce URLs y verbos)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─▶ <b>Cliente Axios</b> (config común: baseURL, timeout, interceptores)
+</div>
+<p>La regla de oro: <strong>cada capa solo le habla a la de abajo</strong>. La vista no sabe que
+existe Axios; el controller no sabe que existe Pinia. Si todos respetan eso, el código se vuelve
+fácil de cambiar y de testear. Veamos cada capa.</p>
+
+<h2>Capa 1 — El cliente HTTP compartido</h2>
+<p>Creamos <strong>una única instancia de Axios</strong> para toda la app. Todas las llamadas pasan
+por acá; nunca usamos <em>axios</em> global ni <em>fetch</em> suelto. Acá concentramos la
+configuración común para no repetirla.</p>
+<h3>Variables de entorno (las VITE_)</h3>
+<p>La URL no está "hardcodeada": la tomamos de <em>import.meta.env.VITE_POKEAPI_URL</em>, una
+<strong>variable de entorno</strong> definida en un archivo <span class="filename">.env</span>.
+Así podemos apuntar a otro servidor sin tocar el código, solo cambiando el <em>.env</em>. Vite solo
+expone las variables que empiezan con <strong>VITE_</strong>. Dejamos un valor por defecto con
+<em>|| 'https://...'</em> por si la variable no existe.</p>
+<h3>Interceptores</h3>
+<p>Un <strong>interceptor</strong> es código que Axios ejecuta <strong>automáticamente</strong> en
+cada pedido o respuesta. Usamos uno de <strong>response</strong> como red de seguridad ante
+errores: deja un mensaje en consola y vuelve a propagar el error para que lo maneje el store.</p>
+<div class="box tip">
+<strong>¿Por qué un interceptor y no manejar el error en cada llamada?</strong> Porque es una
+preocupación <strong>transversal</strong>: aplica a TODAS las llamadas por igual. Escribirla una
+vez evita repetirla en cada controller. Esa es la idea de "responsabilidad única" en acción.
+</div>
+
+<h2>Capa 2 — Controllers y tipos</h2>
+<p>Cada <strong>dominio</strong> (en nuestro caso, "pokemon") tiene su carpeta con dos archivos:
+<span class="filename">types.ts</span> (los contratos de datos) y
+<span class="filename">controller.ts</span> (las funciones que pegan a cada endpoint).</p>
+<h3>Dato "crudo" vs. modelo de dominio</h3>
+<p>Idea clave: el JSON que devuelve la PokeAPI es enorme y un poco feo (campos que no usamos, tipos
+anidados, el peso en hectogramos...). Si ese formato crudo se filtrara a toda la app, nuestras
+vistas quedarían atadas a la forma exacta de la API. La solución: definimos un <strong>modelo de
+dominio</strong> limpio (cómo queremos representar un pokémon <em>dentro</em> de nuestra app) y el
+controller <strong>traduce</strong> de crudo a dominio. El resto de la app nunca ve el JSON feo.</p>
+<div class="box">
+<strong>Regla:</strong> el controller es la <strong>única</strong> capa que conoce URLs, verbos y
+la forma del JSON. Si el backend cambia un endpoint, se toca <strong>solo ahí</strong>. El store y
+las vistas ni se enteran.
+</div>
+
+<h2>Capa 3 — El Store</h2>
+<p>El store sigue siendo el de Pinia (estilo Options: <em>state</em>, <em>getters</em>,
+<em>actions</em>), pero ahora suma tres cosas que toda app conectada necesita: los
+<strong>datos</strong> que llegaron, un <strong>isLoading</strong> (¿estamos esperando al
+servidor?) y un <strong>error</strong> (¿algo falló?).</p>
+<h3>El patrón de toda action que pega al servidor</h3>
+<p>Las actions <strong>orquestan</strong> los controllers y traducen el resultado a estado de UI.
+Todas siguen el mismo libreto:</p>
+<ol>
+  <li>Prendemos <em>isLoading</em> y limpiamos el <em>error</em>.</li>
+  <li><em>await</em> al controller.</li>
+  <li>Si sale bien: guardamos los datos.</li>
+  <li>Si falla (<em>catch</em>): guardamos un mensaje de error <strong>y re-lanzamos</strong> la
+  excepción, para que la vista también pueda reaccionar.</li>
+  <li>En <em>finally</em>: apagamos <em>isLoading</em> (pase lo que pase).</li>
+</ol>
+<h3>Orquestar varias llamadas en una action</h3>
+<p>La descripción en español del pokémon vive en <strong>otro endpoint</strong>
+(<em>/pokemon-species</em>). Como el detalle y la descripción son <strong>independientes</strong>,
+los pedimos <strong>en paralelo</strong> con <em>Promise.all</em> (más rápido que uno tras otro) y
+recién cuando llegan los dos armamos el objeto final. El store compone varias llamadas y le entrega
+a la vista un solo dato ya listo.</p>
+<div class="box tip">
+<strong>Estado del servidor vs. estado local.</strong> El <em>seen</em> (los descubiertos)
+<strong>sigue siendo estado local</strong>, no va a la API. No todo el estado de una app vive en el
+servidor: la lista de pokémons es del servidor; "cuáles vi yo" es del cliente. Pinia convive con
+ambos mundos.
+</div>
+
+<h2>Capa 4 — Las vistas y sus cuatro estados</h2>
+<p>Cuando los datos vienen de internet, una vista ya no tiene "un" estado, tiene
+<strong>cuatro</strong>, y debe contemplarlos todos para no mostrarle al usuario una pantalla rota:</p>
+<ol>
+  <li><strong>Cargando</strong> ⏳ — mientras esperamos al servidor (<em>store.isLoading</em>).</li>
+  <li><strong>Error</strong> 😵 — si algo falló, con mensaje y botón "Reintentar" (<em>store.error</em>).</li>
+  <li><strong>Vacío</strong> — la llamada salió bien pero no hay datos para mostrar.</li>
+  <li><strong>Datos</strong> ✅ — el caso feliz: mostramos la lista.</li>
+</ol>
+<p>La vista importa el store, dispara la action (normalmente en <em>onMounted</em>) y se limita a
+<strong>reaccionar</strong> al estado. El <em>feedback</em> al usuario (spinners, banners, toasts)
+vive <strong>solo</strong> en la vista, nunca en el store ni en el controller.</p>
+
+<h2>Estrategias de paginación</h2>
+<p>La PokeAPI tiene <strong>1350 pokémons</strong>. Jamás los pediríamos todos de una: sería lento y
+pesado. Por eso pedimos de a "páginas" con dos parámetros: <strong>limit</strong> (cuántos por
+página) y <strong>offset</strong> (desde cuál arrancar). Pero, ¿cómo le ofrecemos al usuario
+recorrer esas páginas? Hay tres estrategias clásicas, y elegir bien impacta tanto en la
+<strong>experiencia (UX)</strong> como en el <strong>rendimiento</strong>.</p>
+<table class="cmp">
+  <tr><th>Estrategia</th><th>UX (experiencia)</th><th>Rendimiento y buenas prácticas</th></tr>
+  <tr>
+    <td><strong>Paginación clásica</strong><br><span class="small">(botones Anterior/Siguiente o números)</span></td>
+    <td>El usuario sabe dónde está ("Página 3 de 68"), puede volver a una página puntual y compartir
+    el link. Ideal para tablas y catálogos donde uno busca algo concreto.</td>
+    <td>La más liviana: siempre hay en memoria <em>una</em> página (20 ítems). El DOM no crece. Fácil
+    de cachear y de reflejar en la URL. Es la que usamos en esta guía.</td>
+  </tr>
+  <tr>
+    <td><strong>"Cargar más"</strong><br><span class="small">(un botón que agrega ítems)</span></td>
+    <td>Cómodo: el usuario ve todo en una columna y decide cuándo seguir. Mantiene el control (a
+    diferencia del scroll infinito). Muy usado en feeds y resultados.</td>
+    <td>La memoria/DOM <strong>van creciendo</strong> con cada click: tras muchos "cargar más" puede
+    ponerse pesado. Difícil de "volver al puesto exacto" o de linkear una posición.</td>
+  </tr>
+  <tr>
+    <td><strong>Scroll infinito</strong><br><span class="small">(carga sola al llegar al fondo)</span></td>
+    <td>Muy fluido y adictivo para explorar (redes sociales). Pero el usuario se pierde, no hay
+    "fondo de página" y cuesta volver a algo que vio antes.</td>
+    <td>El más complejo y exigente: el DOM crece sin parar y, bien hecho, exige técnicas extra
+    (<em>IntersectionObserver</em>, virtualización de la lista) para no degradar el rendimiento.</td>
+  </tr>
+</table>
+<div class="box">
+<strong>Por qué elegimos la paginación clásica.</strong> Para una Pokédex (un catálogo donde uno
+quiere ubicar pokémons puntuales) combina mejor claridad para el usuario y simpleza técnica: solo
+mantenemos 20 ítems en memoria y el código es mínimo. Las otras dos son excelentes según el caso
+—un feed de novedades pediría "cargar más" o scroll infinito— pero suman complejidad que hoy no
+necesitamos.
+</div>
+
+<h2>Manejo de errores de punta a punta</h2>
+<p>Quién hace qué cuando algo sale mal, que es donde más se nota una buena arquitectura en capas:</p>
+<ul>
+  <li><strong>El controller propaga.</strong> No atrapa el error; deja que suba.</li>
+  <li><strong>El store captura y normaliza.</strong> Lo convierte en un <em>string</em> amigable
+  (guardado en <em>error</em>) y lo re-lanza por si la vista quiere hacer algo más.</li>
+  <li><strong>La vista decide cómo mostrarlo.</strong> Un banner rojo, un toast, un botón de
+  reintento... eso es decisión de presentación, y vive en la vista.</li>
+</ul>
+<p>Una sola fuente de la verdad para cada cosa: las URLs solo en el controller, el estado solo en el
+store, el <em>feedback</em> solo en la vista.</p>
+<div class="part-divider">Parte práctica: de datos locales a la PokeAPI 🌐</div>
+<p>Vamos a migrar la Pokédex de la Parte 1 para que sus datos vengan del servidor. Seguimos las capas de abajo hacia arriba: primero el cliente, después los controllers, después el store y al final las vistas. Asumimos el proyecto de la Parte 1 ya funcionando (Vue 3 + TS + Tailwind + Pinia + Vue Router).</p>
+<div class="step-title"><span class="num">Paso 0</span> — Instalar Axios y la variable de entorno</div>
+<p>Instalamos Axios:</p>
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>npm install axios</div>
+<p>Creamos un archivo <span class="filename">.env</span> en la raíz (y un <span class="filename">.env.example</span> para documentarlo). Vite solo expone variables que empiecen con <strong>VITE_</strong>:</p>
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div># URL base de la API. Si no se define, el código usa la pública de PokeAPI.
+# Vite solo expone variables que empiezan con VITE_
+VITE_POKEAPI_URL=https://pokeapi.co/api/v2</div>
+<div class="step-title"><span class="num">Paso 1</span> — Capa 1: el cliente HTTP</div>
+<p>Creamos <span class="filename">src/api/client.ts</span>: la instancia única de Axios con su configuración común y el interceptor de errores.</p>
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div><span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
+
+/**
+ * CLIENTE HTTP COMPARTIDO
+ * -----------------------
+ * Una ÚNICA instancia de Axios para toda la app. Todas las llamadas
+ * pasan por acá: nunca usamos <span class="str">`axios`</span> global ni <span class="str">`fetch`</span> suelto.
+ *
+ * Acá concentramos la configuración común (baseURL, timeout, headers)
+ * para no repetirla en cada controller.
+ *
+ * Nota: la PokeAPI es pública, así que NO hay nada de autenticación
+ * (ni tokens, ni header Authorization). En un proyecto con login,
+ * acá iría un interceptor de request que inyecta el token.
+ */
+<span class="kw">export</span> <span class="kw">const</span> apiClient = axios.create({
+  <span class="cm">// Tomamos la URL de la variable de entorno; si no existe, usamos la pública.</span>
+  baseURL: <span class="kw">import</span>.meta.env.VITE_POKEAPI_URL || <span class="str">'https://pokeapi.co/api/v2'</span>,
+  timeout: 10000, <span class="cm">// 10s: si el server no responde, cortamos.</span>
+  headers: {
+    <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>,
+  },
+});
+
+/**
+ * INTERCEPTOR DE RESPONSE
+ * Se ejecuta ante CADA respuesta, antes de que llegue al controller.
+ * Lo usamos como <span class="str">"red de seguridad"</span> transversal para los errores:
+ * dejamos un log claro y volvemos a propagar el error para que el
+ * store (y después la vista) decidan qué mostrarle al usuario.
+ */
+apiClient.interceptors.response.use(
+  <span class="cm">// 1er argumento: qué hacer si la respuesta fue exitosa (la dejamos pasar)</span>
+  (response) =&gt; response,
+  <span class="cm">// 2do argumento: qué hacer si hubo error</span>
+  (error) =&gt; {
+    <span class="kw">if</span> (error.response) {
+      <span class="cm">// El server respondió con un código de error (404, 500, etc.)</span>
+      console.error(<span class="str">`[API] ${error.response.status} en ${error.config?.url}`</span>);
+    } <span class="kw">else</span> <span class="kw">if</span> (error.request) {
+      <span class="cm">// No hubo respuesta (sin internet, timeout, server caído)</span>
+      console.error(<span class="str">'[API] Sin respuesta del servidor:'</span>, error.message);
+    } <span class="kw">else</span> {
+      console.error(<span class="str">'[API] Error al armar el request:'</span>, error.message);
+    }
+    <span class="cm">// Propagamos el error: el controller NO lo maneja, lo hace el store.</span>
+    <span class="kw">return</span> Promise.reject(error);
+  },
+);</div>
+<div class="step-title"><span class="num">Paso 2</span> — Capa 2: tipos del dominio y de la API</div>
+<p>Primero, <span class="filename">src/types/pokemon.ts</span> con nuestro modelo de dominio (limpio), que reemplaza al de la Parte 1:</p>
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>/**
+ * MODELO DE DOMINIO
+ * -----------------
+ * Así representamos un pokémon DENTRO de nuestra app: limpio, con solo
+ * lo que necesitamos y con nombres claros. El resto de la app (store,
+ * vistas, componentes) trabaja siempre con estos tipos, nunca con la
+ * forma cruda de la API.
+ */
+
+<span class="cm">// Versión liviana para la grilla del listado.</span>
+<span class="kw">export</span> <span class="kw">interface</span> PokemonSummary {
+  id: <span class="kw">number</span>;
+  name: <span class="kw">string</span>;
+  image: <span class="kw">string</span>; <span class="cm">// URL de la imagen (la derivamos del id)</span>
+}
+
+<span class="cm">// Versión completa para la ficha de detalle.</span>
+<span class="kw">export</span> <span class="kw">interface</span> PokemonStat {
+  name: <span class="kw">string</span>; <span class="cm">// ej: "hp", "attack"</span>
+  value: <span class="kw">number</span>;
+}
+
+<span class="kw">export</span> <span class="kw">interface</span> PokemonDetail {
+  id: <span class="kw">number</span>;
+  name: <span class="kw">string</span>;
+  image: <span class="kw">string</span>;
+  types: <span class="kw">string</span>[]; <span class="cm">// ej: ["electric"]</span>
+  height: <span class="kw">number</span>; <span class="cm">// en metros (ya convertido)</span>
+  weight: <span class="kw">number</span>; <span class="cm">// en kilogramos (ya convertido)</span>
+  stats: PokemonStat[];
+  description: <span class="kw">string</span>; <span class="cm">// texto en español (cuando existe)</span>
+}
+
+/**
+ * Resultado de listado paginado, ya normalizado a nuestro dominio.
+ * Genérico y reutilizable: cualquier listado de la app puede usarlo.
+ */
+<span class="kw">export</span> <span class="kw">interface</span> PaginatedResult&lt;T&gt; {
+  items: T[];
+  total: <span class="kw">number</span>;
+}</div>
+<p>Después, los contratos "crudos" de la API en <span class="filename">src/api/pokemon/types.ts</span> — describen cómo llega el JSON. Solo tipamos lo que vamos a usar:</p>
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>/**
+ * CONTRATOS DE DATOS DE LA POKEAPI (forma <span class="str">"cruda"</span>)
+ * ------------------------------------------------
+ * Acá describimos EXACTAMENTE cómo nos llega el JSON desde el servidor.
+ * Solo interfaces, sin lógica. Estos tipos son <span class="str">"feos"</span> a propósito:
+ * reflejan la API real. El controller los traduce a nuestro modelo
+ * de dominio (más limpio) para que el resto de la app no los vea.
+ */
+
+<span class="cm">// --- Parámetros que le mandamos al endpoint de listado ---</span>
+<span class="kw">export</span> <span class="kw">interface</span> ListPokemonParams {
+  limit: <span class="kw">number</span>;
+  offset: <span class="kw">number</span>;
+}
+
+<span class="cm">// --- Respuesta del listado: GET /pokemon?limit=&amp;offset= ---</span>
+<span class="cm">// Ojo: cada item trae SOLO el nombre y una URL, ni id ni imagen.</span>
+<span class="kw">export</span> <span class="kw">interface</span> PokeApiListItem {
+  name: <span class="kw">string</span>;
+  url: <span class="kw">string</span>;
+}
+
+<span class="kw">export</span> <span class="kw">interface</span> PokeApiListResponse {
+  count: <span class="kw">number</span>; <span class="cm">// total de pokémons que existen en la API</span>
+  next: <span class="kw">string</span> | <span class="kw">null</span>; <span class="cm">// URL de la página siguiente (o null)</span>
+  previous: <span class="kw">string</span> | <span class="kw">null</span>; <span class="cm">// URL de la página anterior (o null)</span>
+  results: PokeApiListItem[];
+}
+
+<span class="cm">// --- Respuesta del detalle: GET /pokemon/{id} ---</span>
+<span class="cm">// (Solo tipamos los campos que realmente vamos a usar.)</span>
+<span class="kw">export</span> <span class="kw">interface</span> PokeApiType {
+  slot: <span class="kw">number</span>;
+  <span class="kw">type</span>: { name: <span class="kw">string</span>; url: <span class="kw">string</span> };
+}
+
+<span class="kw">export</span> <span class="kw">interface</span> PokeApiStat {
+  base_stat: <span class="kw">number</span>;
+  effort: <span class="kw">number</span>;
+  stat: { name: <span class="kw">string</span>; url: <span class="kw">string</span> };
+}
+
+<span class="kw">export</span> <span class="kw">interface</span> PokeApiSprites {
+  front_default: <span class="kw">string</span> | <span class="kw">null</span>;
+  other?: {
+    <span class="str">'official-artwork'</span>?: {
+      front_default: <span class="kw">string</span> | <span class="kw">null</span>;
+    };
+  };
+}
+
+<span class="kw">export</span> <span class="kw">interface</span> PokeApiPokemonDetail {
+  id: <span class="kw">number</span>;
+  name: <span class="kw">string</span>;
+  height: <span class="kw">number</span>; <span class="cm">// viene en decímetros</span>
+  weight: <span class="kw">number</span>; <span class="cm">// viene en hectogramos</span>
+  types: PokeApiType[];
+  stats: PokeApiStat[];
+  sprites: PokeApiSprites;
+}
+
+<span class="cm">// --- Respuesta de la especie: GET /pokemon-species/{id} ---</span>
+<span class="cm">// La usamos solo para sacar la descripción (en español si está disponible).</span>
+<span class="kw">export</span> <span class="kw">interface</span> PokeApiFlavorText {
+  flavor_text: <span class="kw">string</span>;
+  language: { name: <span class="kw">string</span>; url: <span class="kw">string</span> };
+}
+
+<span class="kw">export</span> <span class="kw">interface</span> PokeApiSpecies {
+  flavor_text_entries: PokeApiFlavorText[];
+}</div>
+<div class="step-title"><span class="num">Paso 3</span> — Capa 2: el controller</div>
+<p>En <span class="filename">src/api/pokemon/controller.ts</span> va una función por endpoint. Acá vive toda la "traducción" de crudo a dominio (sacar el id de la URL, derivar la imagen, pasar el peso a kg, elegir la descripción en español).</p>
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div><span class="kw">import</span> { apiClient } <span class="kw">from</span> <span class="str">'@/api/client'</span>;
+<span class="kw">import</span> <span class="kw">type</span> { PaginatedResult, PokemonDetail, PokemonSummary } <span class="kw">from</span> <span class="str">'@/types/pokemon'</span>;
+<span class="kw">import</span> <span class="kw">type</span> {
+  ListPokemonParams,
+  PokeApiListResponse,
+  PokeApiPokemonDetail,
+  PokeApiSpecies,
+} <span class="kw">from</span> <span class="str">'./types'</span>;
+
+/**
+ * CONTROLLER DE POKÉMON
+ * ---------------------
+ * Una función por endpoint. Cada una:
+ *   1. recibe argumentos tipados,
+ *   2. llama al cliente compartido con el verbo HTTP que corresponde,
+ *   3. TRADUCE la respuesta cruda al modelo de dominio,
+ *   4. devuelve el dato limpio.
+ *
+ * Esta es la ÚNICA capa que conoce URLs y la forma del JSON. Si el día
+ * de mañana cambia un endpoint, se toca solo acá.
+ *
+ * Importante: NO maneja loading ni errores. Si algo falla, deja que la
+ * excepción se propague hacia el store.
+ */
+
+<span class="cm">// Path raíz del recurso: lo escribimos una sola vez.</span>
+<span class="kw">const</span> BASE = <span class="str">'/pokemon'</span>;
+<span class="kw">const</span> SPECIES = <span class="str">'/pokemon-species'</span>;
+
+/**
+ * Helpers de mapeo (privados de este archivo).
+ * Concentran la <span class="str">"traducción"</span> crudo -&gt; dominio.
+ */
+
+<span class="cm">// La API no nos da el id en el listado, pero sí una URL como</span>
+<span class="cm">// ".../pokemon/25/". Le sacamos el número del final.</span>
+<span class="kw">function</span> idFromUrl(url: <span class="kw">string</span>): <span class="kw">number</span> {
+  <span class="kw">const</span> parts = url.split(<span class="str">'/'</span>).filter(Boolean);
+  <span class="kw">return</span> Number(parts[parts.length - 1]);
+}
+
+<span class="cm">// Imagen "oficial" derivada del id (así evitamos una llamada por pokémon).</span>
+<span class="kw">function</span> imageFromId(id: <span class="kw">number</span>): <span class="kw">string</span> {
+  <span class="kw">return</span> <span class="str">`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`</span>;
+}
+
+/**
+ * GET /pokemon?limit=&amp;offset=
+ * Devuelve el listado paginado ya normalizado a PokemonSummary[].
+ */
+<span class="kw">export</span> <span class="kw">const</span> getPokemonList = <span class="kw">async</span> (
+  params: ListPokemonParams,
+): Promise&lt;PaginatedResult&lt;PokemonSummary&gt;&gt; =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> apiClient.get&lt;PokeApiListResponse&gt;(BASE, { params });
+
+  <span class="kw">const</span> items: PokemonSummary[] = res.data.results.map((item) =&gt; {
+    <span class="kw">const</span> id = idFromUrl(item.url);
+    <span class="kw">return</span> { id, name: item.name, image: imageFromId(id) };
+  });
+
+  <span class="kw">return</span> { items, total: res.data.count };
+};
+
+/**
+ * GET /pokemon/{id}
+ * Devuelve el detalle (sin la descripción: esa vive en otro endpoint).
+ */
+<span class="kw">export</span> <span class="kw">const</span> getPokemonById = <span class="kw">async</span> (
+  id: <span class="kw">number</span>,
+): Promise&lt;Omit&lt;PokemonDetail, <span class="str">'description'</span>&gt;&gt; =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> apiClient.get&lt;PokeApiPokemonDetail&gt;(<span class="str">`${BASE}/${id}`</span>);
+  <span class="kw">const</span> data = res.data;
+
+  <span class="kw">return</span> {
+    id: data.id,
+    name: data.name,
+    image: data.sprites.other?.[<span class="str">'official-artwork'</span>]?.front_default || imageFromId(data.id),
+    types: data.types.map((t) =&gt; t.<span class="kw">type</span>.name),
+    height: data.height / 10, <span class="cm">// decímetros -&gt; metros</span>
+    weight: data.weight / 10, <span class="cm">// hectogramos -&gt; kilogramos</span>
+    stats: data.stats.map((s) =&gt; ({ name: s.stat.name, value: s.base_stat })),
+  };
+};
+
+/**
+ * GET /pokemon-species/{id}
+ * Devuelve solo la descripción, preferentemente en español.
+ */
+<span class="kw">export</span> <span class="kw">const</span> getPokemonDescription = <span class="kw">async</span> (id: <span class="kw">number</span>): Promise&lt;<span class="kw">string</span>&gt; =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> apiClient.get&lt;PokeApiSpecies&gt;(<span class="str">`${SPECIES}/${id}`</span>);
+
+  <span class="kw">const</span> entries = res.data.flavor_text_entries;
+  <span class="cm">// Buscamos primero en español; si no hay, caemos a inglés.</span>
+  <span class="kw">const</span> chosen =
+    entries.find((e) =&gt; e.language.name === <span class="str">'es'</span>) ||
+    entries.find((e) =&gt; e.language.name === <span class="str">'en'</span>);
+
+  <span class="cm">// La API mete saltos de línea raros (\n y \f): los limpiamos.</span>
+  <span class="kw">return</span> chosen ? chosen.flavor_text.replace(/[\n\f]/g, <span class="str">' '</span>) : <span class="str">'Sin descripción disponible.'</span>;
+};</div>
+<div class="step-title"><span class="num">Paso 4</span> — Capa 3: el store</div>
+<p>Refactorizamos <span class="filename">src/stores/pokedexStore.ts</span>: ahora la data viene del servidor, con su <em>isLoading</em>/<em>error</em>, paginación, y la feature local de "descubiertos" (<em>seen</em>) que se mantiene igual que antes.</p>
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div><span class="kw">import</span> { defineStore } <span class="kw">from</span> <span class="str">'pinia'</span>;
+<span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
+<span class="kw">import</span> <span class="kw">type</span> { PokemonDetail, PokemonSummary } <span class="kw">from</span> <span class="str">'@/types/pokemon'</span>;
+<span class="kw">import</span> {
+  getPokemonById,
+  getPokemonDescription,
+  getPokemonList,
+} <span class="kw">from</span> <span class="str">'@/api/pokemon/controller'</span>;
+
+<span class="kw">interface</span> PokedexState {
+  <span class="cm">// --- Datos que vienen del servidor ---</span>
+  list: PokemonSummary[]; <span class="cm">// la página actual del listado</span>
+  total: <span class="kw">number</span>; <span class="cm">// cuántos pokémons hay en total (lo dice la API)</span>
+  offset: <span class="kw">number</span>; <span class="cm">// desde qué posición pedimos (paginación)</span>
+  limit: <span class="kw">number</span>; <span class="cm">// cuántos pedimos por página</span>
+  detail: PokemonDetail | <span class="kw">null</span>; <span class="cm">// el pokémon abierto en la ficha</span>
+
+  <span class="cm">// --- Estado de la petición (para la UI) ---</span>
+  isLoading: <span class="kw">boolean</span>;
+  error: <span class="kw">string</span> | <span class="kw">null</span>;
+
+  <span class="cm">// --- Estado LOCAL del cliente (no va a la API) ---</span>
+  seen: PokemonSummary[]; <span class="cm">// los que el usuario ya "vio"</span>
+}
+
+<span class="kw">export</span> <span class="kw">const</span> usePokedexStore = defineStore(<span class="str">'pokedex'</span>, {
+  state: (): PokedexState =&gt; ({
+    list: [],
+    total: 0,
+    offset: 0,
+    limit: 20,
+    detail: <span class="kw">null</span>,
+    isLoading: <span class="kw">false</span>,
+    error: <span class="kw">null</span>,
+    seen: [],
+  }),
+
+  getters: {
+    <span class="cm">// --- Paginación (datos derivados, como computed) ---</span>
+    currentPage: (state) =&gt; Math.floor(state.offset / state.limit) + 1,
+    totalPages: (state) =&gt; Math.ceil(state.total / state.limit),
+    hasPrev: (state) =&gt; state.offset &gt; 0,
+    hasNext: (state) =&gt; state.offset + state.limit &lt; state.total,
+
+    <span class="cm">// --- Feature local "visto/no visto" ---</span>
+    seenCount: (state) =&gt; state.seen.length,
+    isSeen: (state) =&gt; (id: <span class="kw">number</span>) =&gt; state.seen.some((p) =&gt; p.id === id),
+  },
+
+  actions: {
+    /**
+     * Trae la página actual del listado desde la API.
+     * Patrón de toda action que pega al server:
+     *   loading on -&gt; limpiar error -&gt; <span class="kw">await</span> -&gt; éxito o catch -&gt; loading off
+     */
+    <span class="kw">async</span> fetchList() {
+      <span class="kw">this</span>.isLoading = <span class="kw">true</span>;
+      <span class="kw">this</span>.error = <span class="kw">null</span>;
+      try {
+        <span class="kw">const</span> res = <span class="kw">await</span> getPokemonList({ limit: <span class="kw">this</span>.limit, offset: <span class="kw">this</span>.offset });
+        <span class="kw">this</span>.list = res.items;
+        <span class="kw">this</span>.total = res.total;
+      } catch (err) {
+        <span class="kw">this</span>.error = <span class="kw">this</span>.normalizeError(err, <span class="str">'No pudimos cargar la lista de pokémons.'</span>);
+        throw err; <span class="cm">// re-lanzamos para que la vista pueda reaccionar</span>
+      } finally {
+        <span class="kw">this</span>.isLoading = <span class="kw">false</span>;
+      }
+    },
+
+    /**
+     * Trae el detalle de un pokémon. Acá ORQUESTAMOS dos llamadas:
+     * el detalle y la descripción viven en endpoints distintos.
+     * Como son independientes, las disparamos en paralelo con Promise.all.
+     */
+    <span class="kw">async</span> fetchDetail(id: <span class="kw">number</span>) {
+      <span class="kw">this</span>.isLoading = <span class="kw">true</span>;
+      <span class="kw">this</span>.error = <span class="kw">null</span>;
+      <span class="kw">this</span>.detail = <span class="kw">null</span>;
+      try {
+        <span class="kw">const</span> [base, description] = <span class="kw">await</span> Promise.all([
+          getPokemonById(id),
+          getPokemonDescription(id),
+        ]);
+        <span class="kw">this</span>.detail = { ...base, description };
+
+        <span class="cm">// Estado LOCAL: lo marcamos como visto (sin tocar la API).</span>
+        <span class="kw">this</span>.markAsSeen({ id: base.id, name: base.name, image: base.image });
+      } catch (err) {
+        <span class="kw">this</span>.error = <span class="kw">this</span>.normalizeError(err, <span class="str">'No pudimos cargar este pokémon.'</span>);
+        throw err;
+      } finally {
+        <span class="kw">this</span>.isLoading = <span class="kw">false</span>;
+      }
+    },
+
+    nextPage() {
+      <span class="kw">if</span> (<span class="kw">this</span>.hasNext) {
+        <span class="kw">this</span>.offset += <span class="kw">this</span>.limit;
+        <span class="kw">this</span>.fetchList();
+      }
+    },
+
+    prevPage() {
+      <span class="kw">if</span> (<span class="kw">this</span>.hasPrev) {
+        <span class="kw">this</span>.offset = Math.max(0, <span class="kw">this</span>.offset - <span class="kw">this</span>.limit);
+        <span class="kw">this</span>.fetchList();
+      }
+    },
+
+    <span class="cm">// --- Acciones del estado local ---</span>
+    markAsSeen(pokemon: PokemonSummary) {
+      <span class="kw">if</span> (!<span class="kw">this</span>.seen.some((p) =&gt; p.id === pokemon.id)) {
+        <span class="kw">this</span>.seen.push(pokemon);
+      }
+    },
+
+    resetSeen() {
+      <span class="kw">this</span>.seen = [];
+    },
+
+    /**
+     * Traduce un error de Axios a un mensaje lindo para el usuario.
+     * Privado de uso interno del store.
+     */
+    normalizeError(err: unknown, fallback: <span class="kw">string</span>): <span class="kw">string</span> {
+      <span class="kw">if</span> (axios.isAxiosError(err)) {
+        <span class="kw">if</span> (err.response?.status === 404) <span class="kw">return</span> <span class="str">'No encontramos ese pokémon.'</span>;
+        <span class="kw">if</span> (err.code === <span class="str">'ECONNABORTED'</span>) <span class="kw">return</span> <span class="str">'El servidor tardó demasiado en responder.'</span>;
+        <span class="kw">return</span> fallback;
+      }
+      <span class="kw">return</span> <span class="str">'Ocurrió un error inesperado.'</span>;
+    },
+  },
+});</div>
+<div class="step-title"><span class="num">Paso 5</span> — Capa 4: la grilla y la card</div>
+<p><span class="filename">src/views/PokedexView.vue</span> dispara <em>fetchList()</em> al montarse y contempla los cuatro estados (cargando, error, vacío, datos) más la paginación:</p>
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>&lt;script setup lang=<span class="str">"ts"</span>&gt;
+<span class="kw">import</span> { onMounted } <span class="kw">from</span> <span class="str">'vue'</span>;
+<span class="kw">import</span> PokemonCard <span class="kw">from</span> <span class="str">'@/components/PokemonCard.vue'</span>;
+<span class="kw">import</span> { usePokedexStore } <span class="kw">from</span> <span class="str">'@/stores/pokedexStore'</span>;
+
+<span class="kw">const</span> pokedex = usePokedexStore();
+
+<span class="cm">// Al montar la vista, pedimos la primera página al servidor.</span>
+onMounted(() =&gt; {
+  <span class="kw">if</span> (pokedex.list.length === 0) {
+    pokedex.fetchList();
+  }
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;section&gt;
+    &lt;h1 class=<span class="str">"text-3xl font-bold text-zinc-800 mb-1"</span>&gt;Pokédex 📕&lt;/h1&gt;
+    &lt;p class=<span class="str">"text-zinc-500 mb-6"</span>&gt;
+      Estos datos ahora vienen de un servidor real (PokeAPI). Hacé click en un
+      pokémon para verlo de cerca (y descubrirlo).
+    &lt;/p&gt;
+
+    &lt;!-- 1) ESTADO: cargando --&gt;
+    &lt;div v-<span class="kw">if</span>=<span class="str">"pokedex.isLoading"</span> class=<span class="str">"text-center py-16 text-zinc-500"</span>&gt;
+      &lt;p class=<span class="str">"text-4xl mb-3 animate-spin inline-block"</span>&gt;⏳&lt;/p&gt;
+      &lt;p&gt;Cargando pokémons...&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 2) ESTADO: error --&gt;
+    &lt;div
+      v-<span class="kw">else</span>-<span class="kw">if</span>=<span class="str">"pokedex.error"</span>
+      class=<span class="str">"bg-red-50 border border-red-200 text-red-700 rounded-xl p-6 text-center"</span>
+    &gt;
+      &lt;p class=<span class="str">"font-semibold mb-2"</span>&gt;😵 {{ pokedex.error }}&lt;/p&gt;
+      &lt;button
+        @click=<span class="str">"pokedex.fetchList()"</span>
+        class=<span class="str">"mt-2 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"</span>
+      &gt;
+        Reintentar
+      &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 3) ESTADO: vacío --&gt;
+    &lt;div v-<span class="kw">else</span>-<span class="kw">if</span>=<span class="str">"pokedex.list.length === 0"</span> class=<span class="str">"text-center py-16 text-zinc-400"</span>&gt;
+      No hay pokémons para mostrar.
+    &lt;/div&gt;
+
+    &lt;!-- 4) ESTADO: datos --&gt;
+    &lt;template v-<span class="kw">else</span>&gt;
+      &lt;div class=<span class="str">"grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"</span>&gt;
+        &lt;PokemonCard
+          v-<span class="kw">for</span>=<span class="str">"pokemon in pokedex.list"</span>
+          :key=<span class="str">"pokemon.id"</span>
+          :pokemon=<span class="str">"pokemon"</span>
+        /&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Paginación: Anterior / Siguiente --&gt;
+      &lt;div class=<span class="str">"flex items-center justify-center gap-4 mt-8"</span>&gt;
+        &lt;button
+          @click=<span class="str">"pokedex.prevPage()"</span>
+          :disabled=<span class="str">"!pokedex.hasPrev"</span>
+          class=<span class="str">"px-4 py-2 rounded-lg bg-white shadow disabled:opacity-40 disabled:cursor-not-allowed hover:bg-zinc-50"</span>
+        &gt;
+          ← Anterior
+        &lt;/button&gt;
+
+        &lt;span class=<span class="str">"text-zinc-600 text-sm"</span>&gt;
+          Página {{ pokedex.currentPage }} de {{ pokedex.totalPages }}
+        &lt;/span&gt;
+
+        &lt;button
+          @click=<span class="str">"pokedex.nextPage()"</span>
+          :disabled=<span class="str">"!pokedex.hasNext"</span>
+          class=<span class="str">"px-4 py-2 rounded-lg bg-white shadow disabled:opacity-40 disabled:cursor-not-allowed hover:bg-zinc-50"</span>
+        &gt;
+          Siguiente →
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/template&gt;
+  &lt;/section&gt;
+&lt;/template&gt;</div>
+<p><span class="filename">src/components/PokemonCard.vue</span> ahora muestra la imagen real; si el pokémon no fue descubierto, la pinta como silueta con un filtro CSS (<em>brightness-0</em>):</p>
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>&lt;script setup lang=<span class="str">"ts"</span>&gt;
+<span class="kw">import</span> <span class="kw">type</span> { PokemonSummary } <span class="kw">from</span> <span class="str">'@/types/pokemon'</span>;
+<span class="kw">import</span> { usePokedexStore } <span class="kw">from</span> <span class="str">'@/stores/pokedexStore'</span>;
+
+<span class="cm">// La card sigue recibiendo SU pokémon por props (componente de presentación).</span>
+<span class="cm">// Lo que viene del listado ahora es data del servidor, no del mock.</span>
+defineProps&lt;{ pokemon: PokemonSummary }&gt;();
+
+<span class="cm">// El estado global "¿ya lo vi?" lo consultamos al store.</span>
+<span class="kw">const</span> pokedex = usePokedexStore();
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;RouterLink
+    :to=<span class="str">"`/pokemon/${pokemon.id}`"</span>
+    class=<span class="str">"block bg-white rounded-xl shadow hover:shadow-lg hover:-translate-y-1 transition-all p-4 text-center"</span>
+  &gt;
+    &lt;!-- La misma imagen del servidor: si no fue vista, la mostramos
+         como silueta negra con un filtro CSS (brightness-0). --&gt;
+    &lt;img
+      :src=<span class="str">"pokemon.image"</span>
+      :alt=<span class="str">"pokemon.name"</span>
+      loading=<span class="str">"lazy"</span>
+      class=<span class="str">"w-24 h-24 mx-auto object-contain transition-all duration-300"</span>
+      :class=<span class="str">"pokedex.isSeen(pokemon.id) ? '' : 'brightness-0 opacity-60'"</span>
+    /&gt;
+
+    &lt;template v-<span class="kw">if</span>=<span class="str">"pokedex.isSeen(pokemon.id)"</span>&gt;
+      &lt;p class=<span class="str">"font-bold text-zinc-800 capitalize"</span>&gt;{{ pokemon.name }}&lt;/p&gt;
+      &lt;p class=<span class="str">"text-xs text-zinc-400 font-mono"</span>&gt;#{{ String(pokemon.id).padStart(3, <span class="str">'0'</span>) }}&lt;/p&gt;
+    &lt;/template&gt;
+
+    &lt;template v-<span class="kw">else</span>&gt;
+      &lt;p class=<span class="str">"font-bold text-zinc-400"</span>&gt;¿Quién es?&lt;/p&gt;
+      &lt;p class=<span class="str">"text-xs text-zinc-300 font-mono"</span>&gt;#{{ String(pokemon.id).padStart(3, <span class="str">'0'</span>) }}&lt;/p&gt;
+    &lt;/template&gt;
+  &lt;/RouterLink&gt;
+&lt;/template&gt;</div>
+<div class="step-title"><span class="num">Paso 6</span> — Capa 4: el detalle</div>
+<p><span class="filename">src/views/PokemonView.vue</span> pide el detalle al entrar (y cada vez que cambia el <em>:id</em>, gracias a un <em>watch</em>). La action ya compuso las dos llamadas; la vista solo muestra imagen, tipos, peso/altura, descripción y stats:</p>
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>&lt;script setup lang=<span class="str">"ts"</span>&gt;
+<span class="kw">import</span> { computed, onMounted, watch } <span class="kw">from</span> <span class="str">'vue'</span>;
+<span class="kw">import</span> { useRoute } <span class="kw">from</span> <span class="str">'vue-router'</span>;
+<span class="kw">import</span> { usePokedexStore } <span class="kw">from</span> <span class="str">'@/stores/pokedexStore'</span>;
+
+<span class="kw">const</span> route = useRoute();
+<span class="kw">const</span> pokedex = usePokedexStore();
+
+<span class="kw">const</span> id = computed(() =&gt; Number(route.params.id));
+
+<span class="cm">// Al entrar (y cada vez que cambie el :id de la URL) pedimos el detalle.</span>
+<span class="cm">// La action se encarga de las DOS llamadas (detalle + descripción)</span>
+<span class="cm">// y además marca el pokémon como visto.</span>
+onMounted(() =&gt; pokedex.fetchDetail(id.value));
+watch(id, (nuevoId) =&gt; pokedex.fetchDetail(nuevoId));
+
+<span class="cm">// Ancho de la barra de cada stat (las base_stat van de 0 a ~255).</span>
+<span class="kw">function</span> statWidth(value: <span class="kw">number</span>): <span class="kw">string</span> {
+  <span class="kw">return</span> <span class="str">`${Math.min(100, Math.round((value / 200) * 100))}%`</span>;
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- 1) Cargando --&gt;
+  &lt;div v-<span class="kw">if</span>=<span class="str">"pokedex.isLoading"</span> class=<span class="str">"text-center py-16 text-zinc-500"</span>&gt;
+    &lt;p class=<span class="str">"text-4xl mb-3 animate-spin inline-block"</span>&gt;⏳&lt;/p&gt;
+    &lt;p&gt;Cargando datos del pokémon...&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;!-- 2) Error --&gt;
+  &lt;div
+    v-<span class="kw">else</span>-<span class="kw">if</span>=<span class="str">"pokedex.error"</span>
+    class=<span class="str">"bg-red-50 border border-red-200 text-red-700 rounded-xl p-6 text-center max-w-md mx-auto"</span>
+  &gt;
+    &lt;p class=<span class="str">"font-semibold mb-2"</span>&gt;😵 {{ pokedex.error }}&lt;/p&gt;
+    &lt;RouterLink to=<span class="str">"/pokedex"</span> class=<span class="str">"text-red-600 font-semibold hover:underline"</span>&gt;
+      Volver a la Pokédex
+    &lt;/RouterLink&gt;
+  &lt;/div&gt;
+
+  &lt;!-- 3) Detalle --&gt;
+  &lt;section
+    v-<span class="kw">else</span>-<span class="kw">if</span>=<span class="str">"pokedex.detail"</span>
+    class=<span class="str">"bg-white rounded-2xl shadow p-8 text-center max-w-md mx-auto"</span>
+  &gt;
+    &lt;img
+      :src=<span class="str">"pokedex.detail.image"</span>
+      :alt=<span class="str">"pokedex.detail.name"</span>
+      class=<span class="str">"w-40 h-40 mx-auto object-contain"</span>
+    /&gt;
+
+    &lt;p class=<span class="str">"text-sm text-zinc-400 font-mono"</span>&gt;
+      #{{ String(pokedex.detail.id).padStart(3, <span class="str">'0'</span>) }}
+    &lt;/p&gt;
+    &lt;h1 class=<span class="str">"text-3xl font-bold text-zinc-800 capitalize"</span>&gt;{{ pokedex.detail.name }}&lt;/h1&gt;
+
+    &lt;!-- Tipos --&gt;
+    &lt;div class=<span class="str">"flex justify-center gap-2 mt-2"</span>&gt;
+      &lt;span
+        v-<span class="kw">for</span>=<span class="str">"tipo in pokedex.detail.types"</span>
+        :key=<span class="str">"tipo"</span>
+        class=<span class="str">"bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-semibold capitalize"</span>
+      &gt;
+        {{ tipo }}
+      &lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Peso y altura --&gt;
+    &lt;div class=<span class="str">"flex justify-center gap-8 mt-4 text-sm text-zinc-600"</span>&gt;
+      &lt;span&gt;📏 {{ pokedex.detail.height }} m&lt;/span&gt;
+      &lt;span&gt;⚖️ {{ pokedex.detail.weight }} kg&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Descripción (en español, del endpoint species) --&gt;
+    &lt;p class=<span class="str">"mt-4 text-zinc-600 italic"</span>&gt;<span class="str">"{{ pokedex.detail.description }}"</span>&lt;/p&gt;
+
+    &lt;!-- Stats --&gt;
+    &lt;div class=<span class="str">"mt-6 text-left space-y-2"</span>&gt;
+      &lt;div v-<span class="kw">for</span>=<span class="str">"stat in pokedex.detail.stats"</span> :key=<span class="str">"stat.name"</span>&gt;
+        &lt;div class=<span class="str">"flex justify-between text-xs text-zinc-500 mb-0.5"</span>&gt;
+          &lt;span class=<span class="str">"capitalize"</span>&gt;{{ stat.name }}&lt;/span&gt;
+          &lt;span&gt;{{ stat.value }}&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=<span class="str">"w-full bg-zinc-200 rounded-full h-2 overflow-hidden"</span>&gt;
+          &lt;div
+            class=<span class="str">"bg-red-500 h-2 rounded-full transition-all duration-500"</span>
+            :style=<span class="str">"{ width: statWidth(stat.value) }"</span>
+          &gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;p class=<span class="str">"mt-6 text-green-600 font-semibold text-sm"</span>&gt;✅ ¡Descubierto!&lt;/p&gt;
+
+    &lt;RouterLink
+      to=<span class="str">"/pokedex"</span>
+      class=<span class="str">"inline-block mt-4 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"</span>
+    &gt;
+      ← Volver a la Pokédex
+    &lt;/RouterLink&gt;
+  &lt;/section&gt;
+&lt;/template&gt;</div>
+<div class="step-title"><span class="num">Paso 7</span> — Capa 4: home y navbar</div>
+<p><span class="filename">src/views/HomeView.vue</span> muestra la galería de descubiertos (estado local) y el botón de reinicio:</p>
+<div class="code allow-break"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>&lt;script setup lang=<span class="str">"ts"</span>&gt;
+<span class="kw">import</span> { storeToRefs } <span class="kw">from</span> <span class="str">'pinia'</span>;
+<span class="kw">import</span> { usePokedexStore } <span class="kw">from</span> <span class="str">'@/stores/pokedexStore'</span>;
+
+<span class="kw">const</span> pokedex = usePokedexStore();
+
+<span class="cm">// storeToRefs: para desestructurar state y getters SIN perder reactividad.</span>
+<span class="kw">const</span> { seen, seenCount } = storeToRefs(pokedex);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;section class=<span class="str">"bg-white rounded-2xl shadow p-8"</span>&gt;
+    &lt;h1 class=<span class="str">"text-3xl font-bold text-zinc-800 mb-2"</span>&gt;
+      ¡Bienvenido, entrenador! 👋
+    &lt;/h1&gt;
+    &lt;p class=<span class="str">"text-zinc-500 mb-6"</span>&gt;
+      Ahora los pokémons salen de un servidor real. Entrá a la
+      &lt;RouterLink to=<span class="str">"/pokedex"</span> class=<span class="str">"text-red-600 font-semibold hover:underline"</span>&gt;Pokédex&lt;/RouterLink&gt;
+      y hacé click en cada uno para descubrirlo.
+    &lt;/p&gt;
+
+    &lt;!-- Contador de descubiertos (estado LOCAL, no viene de la API) --&gt;
+    &lt;div class=<span class="str">"bg-zinc-50 rounded-xl p-4 text-center"</span>&gt;
+      &lt;p class=<span class="str">"text-4xl font-bold text-red-600"</span>&gt;{{ seenCount }}&lt;/p&gt;
+      &lt;p class=<span class="str">"text-sm text-zinc-500"</span>&gt;pokémons descubiertos&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Galería de descubiertos --&gt;
+    &lt;div v-<span class="kw">if</span>=<span class="str">"seen.length &gt; 0"</span> class=<span class="str">"mt-6"</span>&gt;
+      &lt;h2 class=<span class="str">"font-semibold text-zinc-700 mb-2"</span>&gt;Ya descubriste a:&lt;/h2&gt;
+      &lt;div class=<span class="str">"flex flex-wrap gap-3"</span>&gt;
+        &lt;RouterLink
+          v-<span class="kw">for</span>=<span class="str">"p in seen"</span>
+          :key=<span class="str">"p.id"</span>
+          :to=<span class="str">"`/pokemon/${p.id}`"</span>
+          class=<span class="str">"flex flex-col items-center w-20"</span>
+        &gt;
+          &lt;img :src=<span class="str">"p.image"</span> :alt=<span class="str">"p.name"</span> class=<span class="str">"w-14 h-14 object-contain"</span> /&gt;
+          &lt;span class=<span class="str">"text-xs text-zinc-600 capitalize truncate w-full text-center"</span>&gt;{{ p.name }}&lt;/span&gt;
+        &lt;/RouterLink&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Botón que dispara una action local --&gt;
+    &lt;button
+      v-<span class="kw">if</span>=<span class="str">"seenCount &gt; 0"</span>
+      @click=<span class="str">"pokedex.resetSeen()"</span>
+      class=<span class="str">"mt-6 bg-zinc-800 text-white px-4 py-2 rounded-lg hover:bg-zinc-700 transition-colors"</span>
+    &gt;
+      🔄 Reiniciar descubiertos
+    &lt;/button&gt;
+  &lt;/section&gt;
+&lt;/template&gt;</div>
+<p>Y un retoque mínimo en <span class="filename">src/components/NavBar.vue</span>: el contador ahora muestra los descubiertos (<em>👀 {{ pokedex.seenCount }} descubiertos</em>).</p>
+<div class="step-title"><span class="num">Paso 8</span> — ¡A probar!</div>
+<div class="code"><div class="dots"><span class="r">●</span> <span class="y">●</span> <span class="g">●</span></div>npm run dev</div>
+<p>Recorrido de prueba en clase:</p>
+<ul><li>La Pokédex muestra 20 siluetas que <strong>vinieron del servidor</strong> (abrí la pestaña Network del navegador y mirá el request a <em>pokeapi.co</em>).</li><li>Mientras carga, aparece el ⏳. Si cortás internet y reintentás, salta el banner de error.</li><li>Click en un pokémon: se abre la ficha (se ven los DOS requests: detalle + species), queda descubierto y el contador del NavBar sube.</li><li>Con Anterior/Siguiente recorrés las páginas (1 de 68...).</li><li>En las Vue DevTools (pestaña Pinia 🍍) ves cambiar <em>isLoading</em>, <em>list</em> y <em>seen</em> en vivo.</li></ul>
+<h2>Conclusión</h2>
+<p>Pasamos de datos inventados a datos de un servidor real, y lo hicimos <strong>ordenado</strong>: cada capa con una sola responsabilidad y las dependencias en una sola dirección. El cliente concentra la configuración común; los controllers son los únicos que conocen URLs y traducen el dato crudo; el store maneja el estado, el loading y los errores; y las vistas solo reaccionan y le dan feedback al usuario. Escalar a un dominio nuevo ahora es simplemente <strong>agregar una carpeta</strong> en <em>api/</em> y un store, sin tocar lo existente.</p>
+<p>Esta es la misma arquitectura que van a usar en su Trabajo Práctico el día que su módulo de Gestión de Usuarios deje de usar arrays locales y hable con un backend de verdad: ahí aparecerán el POST, el PUT y el DELETE, y la mutación optimista del estado. Pero esa... es otra clase. 🚀</p>
+</body>
+</html>

@@ -1,8 +1,3 @@
-import { createRouter, createWebHistory } from 'vue-router'
-
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [],
-})
-
-export default router
+// Archivo sobrante del scaffold de Vue. El router real está en src/routes.ts.
+// Podés borrar este archivo (y la carpeta src/router) sin problemas.
+export {};
