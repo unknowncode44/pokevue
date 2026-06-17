@@ -5,7 +5,7 @@ import { usePokedexStore } from '@/stores/pokedexStore';
 const pokedex = usePokedexStore();
 
 // storeToRefs: para desestructurar state y getters SIN perder reactividad.
-const { seenCount, totalCount, progress, seenPokemons } = storeToRefs(pokedex);
+const { seen, seenCount } = storeToRefs(pokedex);
 </script>
 
 <template>
@@ -14,44 +14,40 @@ const { seenCount, totalCount, progress, seenPokemons } = storeToRefs(pokedex);
       ¡Bienvenido, entrenador! 👋
     </h1>
     <p class="text-zinc-500 mb-6">
-      Tu misión: completar la Pokédex. Entrá a la sección
+      Ahora los pokémons salen de un servidor real. Entrá a la
       <RouterLink to="/pokedex" class="text-red-600 font-semibold hover:underline">Pokédex</RouterLink>
-      y hacé click en cada pokémon para registrarlo.
+      y hacé click en cada uno para descubrirlo.
     </p>
 
-    <!-- Barra de progreso alimentada por el getter "progress" -->
-    <div class="mb-2 flex justify-between text-sm text-zinc-600">
-      <span>Progreso: {{ seenCount }} de {{ totalCount }} pokémons vistos</span>
-      <span class="font-bold">{{ progress }}%</span>
-    </div>
-    <div class="w-full bg-zinc-200 rounded-full h-4 overflow-hidden">
-      <div
-        class="bg-red-500 h-4 rounded-full transition-all duration-500"
-        :style="{ width: progress + '%' }"
-      ></div>
+    <!-- Contador de descubiertos (estado LOCAL, no viene de la API) -->
+    <div class="bg-zinc-50 rounded-xl p-4 text-center">
+      <p class="text-4xl font-bold text-red-600">{{ seenCount }}</p>
+      <p class="text-sm text-zinc-500">pokémons descubiertos</p>
     </div>
 
-    <!-- Últimos avistamientos -->
-    <div v-if="seenPokemons.length > 0" class="mt-6">
-      <h2 class="font-semibold text-zinc-700 mb-2">Ya viste a:</h2>
-      <div class="flex flex-wrap gap-2">
-        <span
-          v-for="p in seenPokemons"
+    <!-- Galería de descubiertos -->
+    <div v-if="seen.length > 0" class="mt-6">
+      <h2 class="font-semibold text-zinc-700 mb-2">Ya descubriste a:</h2>
+      <div class="flex flex-wrap gap-3">
+        <RouterLink
+          v-for="p in seen"
           :key="p.id"
-          class="bg-zinc-100 px-3 py-1 rounded-full text-sm"
+          :to="`/pokemon/${p.id}`"
+          class="flex flex-col items-center w-20"
         >
-          {{ p.emoji }} {{ p.name }}
-        </span>
+          <img :src="p.image" :alt="p.name" class="w-14 h-14 object-contain" />
+          <span class="text-xs text-zinc-600 capitalize truncate w-full text-center">{{ p.name }}</span>
+        </RouterLink>
       </div>
     </div>
 
-    <!-- Botón que dispara una action -->
+    <!-- Botón que dispara una action local -->
     <button
       v-if="seenCount > 0"
-      @click="pokedex.resetPokedex()"
+      @click="pokedex.resetSeen()"
       class="mt-6 bg-zinc-800 text-white px-4 py-2 rounded-lg hover:bg-zinc-700 transition-colors"
     >
-      🔄 Reiniciar Pokédex
+      🔄 Reiniciar descubiertos
     </button>
   </section>
 </template>

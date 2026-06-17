@@ -17,9 +17,9 @@ const pokedex = usePokedexStore();
         <RouterLink to="/" class="hover:underline">Inicio</RouterLink>
         <RouterLink to="/pokedex" class="hover:underline">Pokédex</RouterLink>
 
-        <!-- Contador global: lee getters del store -->
+        <!-- Contador global: lee un getter del store -->
         <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-semibold">
-          👀 {{ pokedex.seenCount }} / {{ pokedex.totalCount }}
+          👀 {{ pokedex.seenCount }} descubiertos
         </span>
       </div>
     </div>
